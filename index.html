@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aman Singh Rajpoot: data and full-stack engineer</title>
+<meta name="description" content="Aman Singh Rajpoot builds and tests data and AI systems. Five projects, each with its numbers drawn to scale and its limits stated.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-E1RNiKWXeI3MeVY1i0ouvQ53yygMJurT2vBQA2BEv8g='; script-src 'sha256-nF+w2MmwpyqjvGw0VVjwvC/ABh9egQW+Ke+ONBncVTE='; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: data and full-stack engineer"><meta property="og:description" content="Aman Singh Rajpoot builds and tests data and AI systems. Five projects, each with its numbers drawn to scale and its limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="A field of teal dots with some raspberry ones, beside the words: I check whether the numbers can be trusted."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
+<style>
+:root{--bg:#f1f3ee;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1715;--ink:#e3ebe7;--mute:#9aa8a2;--rule:#27322f;--agree:#5fd0c3;--flip:#ff7ea0;--hollow:#e3ebe7}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.68 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;-webkit-text-size-adjust:100%}
+.d{font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--agree)}
+:focus-visible{outline:3px solid var(--agree);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:9}
+.skip:focus{left:0}
+.w{max-width:72rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.top a{text-decoration:none;display:inline-block;padding:.6rem 0}
+.top .name{font-weight:700;letter-spacing:-.01em}
+.top nav a{margin-left:1.5rem;color:var(--mute)}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+h1{font-weight:700;font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.02;letter-spacing:-.035em;margin:clamp(2rem,6vw,4.5rem) 0 1.4rem;max-width:15ch}
+.lead{font-size:1.2rem;max-width:38rem;margin:0 0 2.2rem;color:var(--mute)}
+.field{margin:0 0 1rem}
+.field canvas{display:block;width:100%;height:auto}
+.ctl{display:flex;gap:1.25rem 1.5rem;align-items:center;flex-wrap:wrap;margin:1.1rem 0 .4rem}
+button{font:inherit;font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.8rem 1.4rem;min-height:44px;cursor:pointer}
+button:hover{background:var(--agree);color:#fff}
+.read{margin:0;font-weight:600}
+.note{color:var(--mute);font-size:.95rem;max-width:44rem;margin:.4rem 0 0}
+.lab{margin:3rem 0 0;max-width:46rem}
+.lab h2{margin-bottom:.8rem}
+.lab canvas{display:block;width:100%;height:auto;margin:1.2rem 0 .2rem}
+.verify{font-size:.97rem;color:var(--mute);margin:0 0 .4rem;max-width:40rem}
+.verify a{color:var(--ink)}
+.pg{font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin:clamp(1.5rem,5vw,3.5rem) 0 1rem;max-width:22ch}
+.prose{max-width:40rem}
+.prose h2{font-size:1.5rem;margin:2.6rem 0 .8rem}
+.prose p,.prose li{margin:0 0 1rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.meta{color:var(--mute);margin:0 0 2rem}
+.back{display:inline-block;padding:.6rem 0;color:var(--mute)}
+table{border-collapse:collapse;width:100%;max-width:46rem;font-size:.97rem;margin:1rem 0 1.5rem}
+th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:1.2rem}
+.wide{max-width:46rem}
+.foot{padding:3rem 0}
+caption.cap{text-align:left;caption-side:bottom}
+.wide svg{max-width:100%}
+.post{margin:0;padding:1.4rem 0;border-top:1px solid var(--rule)}
+.post h3{margin:0 0 .3rem;font-size:1.35rem;letter-spacing:-.02em}
+.post p{margin:0 0 .4rem;color:var(--mute);max-width:40rem}
+section{padding:clamp(3rem,8vw,6rem) 0 0}
+h2{font-weight:700;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 2rem}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.5rem clamp(2rem,6vw,5rem);padding:2.6rem 0;border-top:1px solid var(--rule)}
+.proj h3{font-weight:700;font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 .5rem}
+.proj .tag{margin:0 0 1rem;color:var(--mute)}
+.proj ul{margin:0 0 1rem;padding-left:1.1rem}
+.proj li{margin:.5rem 0;max-width:40rem}
+.proj .limit{font-size:.97rem;color:var(--mute);max-width:40rem}
+.proj .stack{font-size:.97rem;color:var(--mute);margin:0 0 .6rem}
+.links a{display:inline-block;padding:.6rem 0;margin-right:1.4rem;font-weight:700}
+.fig{margin:0;align-self:start}
+.fig svg{width:100%;height:auto;max-width:27rem;display:block;overflow:visible}
+.fig figcaption{font-size:.9rem;color:var(--mute);margin-top:.7rem;max-width:27rem}
+.fl{font:500 12.5px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.fv{font:700 13px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.agree{fill:var(--agree);stroke:var(--agree)}.flip{fill:var(--flip);stroke:var(--flip)}.mute{fill:var(--mute);stroke:var(--mute)}
+rect.agree,rect.flip,rect.mute,circle.agree,circle.flip,circle.mute{stroke:none}
+.iv{stroke-width:3;fill:none}.pt{stroke:none}.hollow{fill:none;stroke:var(--hollow);stroke-width:1.5}
+.axis{stroke:var(--mute);stroke-width:1;fill:none}
+text.fl,text.fv{stroke:none}
+.tick{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem 3rem}
+.habits h3{font-size:1.2rem;margin:0 0 .4rem;letter-spacing:-.015em}
+.habits p{margin:0;color:var(--mute);max-width:24rem}
+dl{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:.25rem 2rem;margin:0}
+dt{font-weight:700}dd{margin:0 0 1.1rem;max-width:42rem}
+footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
+@media (max-width:52rem){.proj{grid-template-columns:1fr}dl{grid-template-columns:1fr}dd{margin-bottom:1.2rem}.top nav a{margin:0 1.2rem 0 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="w">
+<header class="top d"><a class="name" href="#top">Aman Singh Rajpoot</a>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#method">Method</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></header>
+<main id="main">
+<div id="top">
+<h1 class="d">I check whether the numbers can be trusted.</h1>
+<p class="lead">Data analyst and full-stack engineer in Noida, India. I test AI judges, analyse flight data and build web apps, and every claim below comes with its uncertainty and its limits.</p>
+
+<figure class="field" aria-labelledby="fc">
+<canvas id="dots" role="img" aria-label="A field of 2,400 dots, one for each verdict GPT-4 gave on a pair of answers. When the answer order is swapped, 380 of the dots change colour."></canvas>
+<div class="ctl d"><button id="swap" type="button">Swap the answer order</button><p class="read" id="read" role="status">2,400 verdicts, each given with the answers in one order.</p></div>
+<figcaption class="note" id="fc">Each dot is one verdict by GPT-4 on a pair of answers from MT-Bench. Swapping which answer is shown first changed 380 verdicts: that is the measured count from my judgemeter study. Which dots changed is drawn at random here; the count is not.</figcaption>
+<noscript><p class="note">Without JavaScript: of 2,400 GPT-4 verdicts, 380 (15.8%) changed when the answer order was swapped.</p></noscript>
+</figure>
+
+<div class="lab" id="lab">
+<h2 class="d" id="h-lab">How sure is 15.8%?</h2>
+<p>It comes from one sample of 2,400 verdicts, so a different sample would give a slightly different rate. The bootstrap shows by how much: draw 2,400 verdicts at random, with replacement, from the ones I measured, and record the flip rate. Repeat 1,000 times.</p>
+<div class="ctl d"><button id="boot" type="button">Resample 1,000 times</button><p class="read" id="bootread" role="status">Not run yet.</p></div>
+<canvas id="hist" role="img" aria-label="Histogram of 1,000 bootstrap flip rates. Not run yet."></canvas>
+<p class="note">Bars show how many of the 1,000 resamples gave each flip rate. The 95% interval is the middle 95% of them. It is the same technique judgemeter uses for its confidence intervals. Each press draws new random resamples, so the interval shifts a little between runs.</p>
+<noscript><p class="note">This demo needs JavaScript.</p></noscript>
+</div>
+</div>
+
+<section id="work" aria-labelledby="h-work">
+<h2 class="d" id="h-work">Work</h2>
+
+<article class="proj">
+<div>
+<h3 class="d">judgemeter</h3>
+<p class="tag">A Python library that tests whether an LLM judge can be trusted.</p>
+<ul>
+<li>On 3,355 MT-Bench expert votes, GPT-4 agreed with experts about as much as experts agree with each other. The intervals overlap, so the data cannot separate them.</li>
+<li>But 380 of 2,400 verdicts (15.8%) flipped when the answer order was swapped, so single-order evaluations are unreliable.</li>
+<li>No dependencies. It has a command line, a browser version and a GitHub Action that fails CI when judge agreement drops. 85 tests, released to PyPI by trusted publishing.</li>
+</ul>
+<p class="stack">Built with Python, Cohen's kappa, bootstrap intervals, an exact binomial test and GitHub Actions.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/judgemeter/blob/main/examples/mt_bench/README.md">study script and results</a>, <a href="https://github.com/aman-singh01/judgemeter/blob/main/tests/test_position.py">position-bias tests</a>, <a href="https://github.com/aman-singh01/judgemeter/blob/main/.github/workflows/ci.yml">CI</a>.</p>
+<p class="links"><a href="https://pypi.org/project/judgemeter">PyPI</a><a href="https://github.com/aman-singh01/judgemeter">Code</a></p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="Agreement (Cohen's kappa) with 95% intervals: GPT-4 against experts 0.48, from 0.46 to 0.51; experts against each other 0.47, from 0.44 to 0.50. The intervals overlap."><text x="24" y="30" class="fl">GPT-4 against experts: 0.48 (0.46 to 0.51)</text><line x1="148.8" y1="46" x2="252.8" y2="46" class="iv agree"/><line x1="148.8" y1="40" x2="148.8" y2="52" class="iv agree"/><line x1="252.8" y1="40" x2="252.8" y2="52" class="iv agree"/><circle cx="190.4" cy="46" r="5.5" class="pt agree"/><text x="24" y="90" class="fl">Experts against each other: 0.47 (0.44 to 0.50)</text><line x1="107.2" y1="106" x2="232.0" y2="106" class="iv mute"/><line x1="107.2" y1="100" x2="107.2" y2="112" class="iv mute"/><line x1="232.0" y1="100" x2="232.0" y2="112" class="iv mute"/><circle cx="169.6" cy="106" r="5.5" class="pt mute"/><line x1="24" y1="140" x2="336" y2="140" class="axis"/><line x1="24.0" y1="140" x2="24.0" y2="145" class="axis"/><text x="24.0" y="160" text-anchor="middle" class="fl">0.40</text><line x1="128.0" y1="140" x2="128.0" y2="145" class="axis"/><text x="128.0" y="160" text-anchor="middle" class="fl">0.45</text><line x1="232.0" y1="140" x2="232.0" y2="145" class="axis"/><text x="232.0" y="160" text-anchor="middle" class="fl">0.50</text><line x1="336.0" y1="140" x2="336.0" y2="145" class="axis"/><text x="336.0" y="160" text-anchor="middle" class="fl">0.55</text></svg><figcaption>Agreement with 95% intervals. Drawn to scale.</figcaption></figure>
+</article>
+
+<article class="proj">
+<div>
+<h3 class="d">NYC flight delays</h3>
+<p class="tag">Which hours and airlines to avoid, and what still holds ten years later.</p>
+<ul>
+<li>336,776 flights from 2013 and 435,352 from 2023, analysed in SQL. A flight before 8 am was late 11.9% of the time, against 26.7% later in the day.</li>
+<li>When an aircraft's previous leg arrived late, its next departure was late 62.8% of the time, against 22.9%. With clear weather at both airports the gap is 56.9% against 18.1%.</li>
+<li>The delay-risk model reaches AUC 0.67 to 0.69 on days it never saw, and 0.645 when a 2013 model is tested on 2023. It ranks risk modestly; it is not a forecast.</li>
+<li>CI rebuilds the results from public data, checks every number in the README and scans the dashboard for accessibility problems.</li>
+</ul>
+<p class="stack">Built with SQL on DuckDB, Python, scikit-learn, Power BI and GitHub Actions.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/tests/test_readme_numbers.py">test that checks every README number</a>, <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/results_compare_years.txt">2013 against 2023 results</a>, <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/results_model.txt">model results</a>, <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/.github/workflows/ci.yml">CI</a>.</p>
+<p class="links"><a href="https://aman-singh01.github.io/nyc-flight-delays-sql/">Live dashboard</a><a href="https://github.com/aman-singh01/nyc-flight-delays-sql">Code</a></p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 192" role="img" aria-label="Share of flights 15 minutes or more late in 2013: before 8 am 11.9 percent, from 8 am on 26.7 percent. After the same aircraft's previous leg arrived late, 62.8 percent; after an on-time arrival, 22.9 percent."><text x="8" y="20" class="fl">Late before 8 am</text><rect x="0" y="26" width="35.7" height="14" rx="2" class="agree"/><text x="43.7" y="38" class="fv">11.9%</text><text x="8" y="66" class="fl">Late from 8 am on</text><rect x="0" y="72" width="80.1" height="14" rx="2" class="flip"/><text x="88.1" y="84" class="fv">26.7%</text><text x="8" y="112" class="fl">Next departure after a late arrival</text><rect x="0" y="118" width="188.4" height="14" rx="2" class="flip"/><text x="196.4" y="130" class="fv">62.8%</text><text x="8" y="158" class="fl">Next departure after an on-time arrival</text><rect x="0" y="164" width="68.7" height="14" rx="2" class="agree"/><text x="76.7" y="176" class="fv">22.9%</text><line x1="0" y1="8" x2="0" y2="178" class="axis"/></svg><figcaption>Share of 2013 flights 15 minutes or more late. Bars start at zero.</figcaption></figure>
+</article>
+
+<article class="proj">
+<div>
+<h3 class="d">Khoj</h3>
+<p class="tag">Missing-persons search built for the 2026 Nepal floods.</p>
+<ul>
+<li>A Next.js, Drizzle and PostgreSQL app with fuzzy search for transliteration variants, record sync with partner registries over PFIF, and a Nepali and English interface.</li>
+<li>On synthetic names, fixing the candidate-selection step raised top-10 recall of misspelt names from 69.5% to 81.7% at 5,000 records. A written case study covers what was and was not measured.</li>
+<li>102 unit tests and 31 browser tests run in CI, with a per-request Content-Security-Policy and automated accessibility checks.</li>
+</ul>
+<p class="limit">Limits: a native speaker has not yet reviewed the Nepali text, and the evaluation uses made-up names, not real people.</p>
+<p class="stack">Built with Next.js, TypeScript, PostgreSQL, Playwright and Vitest.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/khoj-nepal-floods/blob/main/docs/MATCHING_EVAL.md">evaluation tables</a>, <a href="https://github.com/aman-singh01/khoj-nepal-floods/blob/main/.github/workflows/ci.yml">CI</a>.</p>
+<p class="links"><a href="khoj.html">Case study</a><a href="https://khoj-nepal-floods.vercel.app">Live site</a><a href="https://github.com/aman-singh01/khoj-nepal-floods">Code</a></p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 100" role="img" aria-label="On synthetic names at 5,000 records, top-10 recall of misspelt names rose from 69.5 percent to 81.7 percent."><text x="8" y="20" class="fl">Misspelt names found in the top 10, before</text><rect x="0" y="26" width="208.5" height="14" rx="2" class="mute"/><text x="216.5" y="38" class="fv">69.5%</text><text x="8" y="66" class="fl">After fixing candidate selection</text><rect x="0" y="72" width="245.1" height="14" rx="2" class="agree"/><text x="253.1" y="84" class="fv">81.7%</text><line x1="0" y1="8" x2="0" y2="86" class="axis"/></svg><figcaption>Synthetic names, 5,000 records. Bars start at zero.</figcaption></figure>
+</article>
+
+<article class="proj">
+<div>
+<h3 class="d">India Flight Status</h3>
+<p class="tag">A live board of domestic flights over India, from public ADS-B data.</p>
+<ul>
+<li>Merges three ADS-B sources with Delhi's airport schedule into a board of roughly 400 to 560 flights, and keeps position history in SQLite for playback.</li>
+<li>I replayed 16 hours of recorded tracks through the takeoff and landing detector before shipping it. That caught two bugs my synthetic tests had missed.</li>
+</ul>
+<p class="limit">Limits: this tests plausibility, not ground truth, because no authoritative movement list exists to compare against.</p>
+<p class="stack">Built with Python, FastAPI, WebSockets, SQLite and MapLibre.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/india-flight-status/blob/main/docs/DECISIONS.md">design decisions and the replay</a>, <a href="https://github.com/aman-singh01/india-flight-status/blob/main/backend/tests/test_movements.py">detector tests</a>.</p>
+<p class="links"><a href="https://india-flight-status.onrender.com">Live site</a><a href="https://github.com/aman-singh01/india-flight-status">Code</a></p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 179.5" role="img" aria-label="Replay on 16 hours of recorded tracks. 259 of 263 lost-on-approach arrivals stayed down for the next 15 minutes; 28 of 29 takeoffs kept climbing. Each dot is one event; hollow dots are the ones that did not."><text x="0" y="12" class="fl">Lost-on-approach arrivals that stayed down for 15 minutes: 259 of 263</text><circle cx="4.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="16.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="27.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="39.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="50.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="62.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="73.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="85.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="96.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="108.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="119.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="131.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="142.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="154.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="165.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="177.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="188.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="200.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="211.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="223.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="234.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="246.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="257.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="269.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="280.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="292.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="303.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="315.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="326.6" cy="26.0" r="3.6" class="pt agree"/><circle cx="338.1" cy="26.0" r="3.6" class="pt agree"/><circle cx="4.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="16.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="27.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="39.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="50.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="62.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="73.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="85.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="96.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="108.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="119.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="131.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="142.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="154.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="165.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="177.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="188.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="200.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="211.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="223.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="234.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="246.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="257.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="269.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="280.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="292.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="303.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="315.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="326.6" cy="37.5" r="3.6" class="pt agree"/><circle cx="338.1" cy="37.5" r="3.6" class="pt agree"/><circle cx="4.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="16.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="27.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="39.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="50.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="62.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="73.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="85.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="96.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="108.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="119.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="131.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="142.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="154.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="165.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="177.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="188.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="200.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="211.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="223.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="234.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="246.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="257.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="269.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="280.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="292.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="303.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="315.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="326.6" cy="49.0" r="3.6" class="pt agree"/><circle cx="338.1" cy="49.0" r="3.6" class="pt agree"/><circle cx="4.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="16.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="27.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="39.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="50.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="62.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="73.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="85.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="96.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="108.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="119.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="131.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="142.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="154.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="165.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="177.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="188.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="200.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="211.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="223.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="234.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="246.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="257.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="269.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="280.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="292.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="303.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="315.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="326.6" cy="60.5" r="3.6" class="pt agree"/><circle cx="338.1" cy="60.5" r="3.6" class="pt agree"/><circle cx="4.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="16.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="27.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="39.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="50.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="62.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="73.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="85.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="96.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="108.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="119.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="131.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="142.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="154.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="165.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="177.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="188.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="200.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="211.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="223.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="234.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="246.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="257.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="269.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="280.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="292.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="303.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="315.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="326.6" cy="72.0" r="3.6" class="pt agree"/><circle cx="338.1" cy="72.0" r="3.6" class="pt agree"/><circle cx="4.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="16.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="27.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="39.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="50.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="62.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="73.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="85.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="96.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="108.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="119.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="131.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="142.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="154.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="165.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="177.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="188.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="200.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="211.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="223.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="234.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="246.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="257.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="269.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="280.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="292.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="303.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="315.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="326.6" cy="83.5" r="3.6" class="pt agree"/><circle cx="338.1" cy="83.5" r="3.6" class="pt agree"/><circle cx="4.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="16.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="27.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="39.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="50.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="62.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="73.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="85.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="96.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="108.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="119.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="131.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="142.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="154.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="165.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="177.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="188.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="200.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="211.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="223.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="234.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="246.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="257.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="269.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="280.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="292.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="303.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="315.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="326.6" cy="95.0" r="3.6" class="pt agree"/><circle cx="338.1" cy="95.0" r="3.6" class="pt agree"/><circle cx="4.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="16.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="27.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="39.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="50.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="62.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="73.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="85.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="96.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="108.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="119.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="131.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="142.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="154.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="165.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="177.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="188.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="200.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="211.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="223.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="234.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="246.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="257.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="269.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="280.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="292.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="303.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="315.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="326.6" cy="106.5" r="3.6" class="pt agree"/><circle cx="338.1" cy="106.5" r="3.6" class="pt agree"/><circle cx="4.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="16.1" cy="118.0" r="3.6" class="pt agree"/><circle cx="27.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="39.1" cy="118.0" r="3.6" class="pt agree"/><circle cx="50.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="62.1" cy="118.0" r="3.6" class="pt agree"/><circle cx="73.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="85.1" cy="118.0" r="3.6" class="pt agree"/><circle cx="96.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="108.1" cy="118.0" r="3.6" class="pt agree"/><circle cx="119.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="131.1" cy="118.0" r="3.6" class="pt agree"/><circle cx="142.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="154.1" cy="118.0" r="3.6" class="pt agree"/><circle cx="165.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="177.1" cy="118.0" r="3.6" class="pt agree"/><circle cx="188.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="200.1" cy="118.0" r="3.6" class="pt agree"/><circle cx="211.6" cy="118.0" r="3.6" class="pt agree"/><circle cx="223.1" cy="118.0" r="3.6" class="pt hollow"/><circle cx="234.6" cy="118.0" r="3.6" class="pt hollow"/><circle cx="246.1" cy="118.0" r="3.6" class="pt hollow"/><circle cx="257.6" cy="118.0" r="3.6" class="pt hollow"/><text x="0" y="151.5" class="fl">Takeoffs that kept climbing: 28 of 29</text><circle cx="4.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="16.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="27.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="39.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="50.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="62.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="73.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="85.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="96.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="108.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="119.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="131.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="142.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="154.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="165.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="177.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="188.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="200.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="211.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="223.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="234.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="246.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="257.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="269.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="280.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="292.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="303.6" cy="165.5" r="3.6" class="pt agree"/><circle cx="315.1" cy="165.5" r="3.6" class="pt agree"/><circle cx="326.6" cy="165.5" r="3.6" class="pt hollow"/></svg><figcaption>Each dot is one event. Hollow dots did not behave as detected.</figcaption></figure>
+</article>
+
+<article class="proj">
+<div>
+<h3 class="d">Spreadsheet data quality checker</h3>
+<p class="tag">A free browser tool that finds mistakes in a spreadsheet before they reach a report.</p>
+<ul>
+<li>30+ checks for duplicates, impossible values, typos and outliers, on Excel and CSV files that never leave the user's computer. English and Hindi, 38 tests.</li>
+<li>Its first run on four public datasets raised five false alarms. Each one was fixed with a regression test.</li>
+</ul>
+<p class="limit">Limits: a native reader has not yet reviewed the Hindi.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/spreadsheet-quality-checker/blob/main/tests/checker.test.js">tests</a>, <a href="https://github.com/aman-singh01/spreadsheet-quality-checker/blob/main/tests/fuzz.js">fuzz tests</a>.</p>
+<p class="links"><a href="https://aman-singh01.github.io/spreadsheet-quality-checker/">Live demo</a><a href="https://github.com/aman-singh01/spreadsheet-quality-checker">Code</a></p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 96" role="img" aria-label="Five false alarms on the first run over four public datasets, each fixed with a regression test."><text x="0" y="12" class="fl">False alarms on the first run over four public datasets</text><circle cx="12" cy="44" r="10" class="pt flip"/><path d="M7 44l4 4 8-9" class="tick"/><circle cx="42" cy="44" r="10" class="pt flip"/><path d="M37 44l4 4 8-9" class="tick"/><circle cx="72" cy="44" r="10" class="pt flip"/><path d="M67 44l4 4 8-9" class="tick"/><circle cx="102" cy="44" r="10" class="pt flip"/><path d="M97 44l4 4 8-9" class="tick"/><circle cx="132" cy="44" r="10" class="pt flip"/><path d="M127 44l4 4 8-9" class="tick"/><text x="0" y="82" class="fl">Five found, five fixed with a regression test</text></svg></figure>
+</article>
+</section>
+
+<section id="writing" aria-labelledby="h-writing">
+<h2 class="d" id="h-writing">Writing</h2>
+<article class="post"><h3 class="d"><a href="order-matters.html">About one GPT-4 verdict in six depends on answer order</a></h3><p>What 380 flips out of 2,400 means for anyone who uses a language model as a judge.</p></article>
+<article class="post"><h3 class="d"><a href="khoj.html">Khoj: measuring whether a missing-persons search finds people</a></h3><p>A case study. The ranking was fine; the database step before it dropped the right person once the board grew.</p></article>
+</section>
+
+<section id="method" aria-labelledby="h-method">
+<h2 class="d" id="h-method">How I check my numbers</h2>
+<div class="habits">
+<div><h3 class="d">Show the uncertainty</h3><p>An interval beside every comparison, so a gap that could be noise is not presented as a finding.</p></div>
+<div><h3 class="d">Test on data the model never saw</h3><p>Models are scored on held-out days, and a 2013 model is scored on 2023.</p></div>
+<div><h3 class="d">Say what the number does not show</h3><p>Each project states its limits, including where a native speaker has not yet reviewed the text.</p></div>
+</div>
+</section>
+
+<section id="background" aria-labelledby="h-bg">
+<h2 class="d" id="h-bg">Background</h2>
+<dl>
+<dt>Innodata</dt><dd>A year auditing LLM-generated code and tool-use outputs against a defect taxonomy, staying above the account's 90% quality benchmark.</dd>
+<dt>DeepEval</dt><dd>Merged a fix for a TypeError in three evaluation metrics (pull request 3804).</dd>
+<dt>Full-stack work</dt><dd>Sole developer of an IPO management system with Django REST, PostgreSQL and role-based access. Also built file-storage and booking apps with Node.js, Django and React.</dd>
+<dt>Education</dt><dd>B.Tech in Computer Science and Engineering, SRM IST (2023). Scaler Academy program (2026). IEEE INDIACom 2023 paper on brain tumour detection with a convolutional neural network.</dd>
+</dl>
+</section>
+
+<section id="contact" aria-labelledby="h-contact">
+<h2 class="d" id="h-contact">Contact</h2>
+<p>Message me on <a href="https://www.linkedin.com/in/aman-singh-48247618a">LinkedIn</a>, or see the code on <a href="https://github.com/aman-singh01">GitHub</a>.</p>
+</section>
+</main>
+</div>
+<script>
+(function(){
+var N=2400,F=380,cv=document.getElementById("dots"),ctx=cv.getContext("2d");
+var btn=document.getElementById("swap"),read=document.getElementById("read");
+var reduce=matchMedia("(prefers-reduced-motion:reduce)");
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var r=rng(7),idx=[],i;for(i=0;i<N;i++)idx.push(i);
+for(i=N-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=idx[i];idx[i]=idx[j];idx[j]=t}
+var flip=new Uint8Array(N),delay=new Float32Array(N);
+for(i=0;i<F;i++){flip[idx[i]]=1;delay[idx[i]]=r()*700}
+var swapped=false,t0=0,raf=0,cols,rows,sp,W,H,dpr;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function layout(){
+  dpr=Math.min(window.devicePixelRatio||1,2);W=cv.parentNode.clientWidth;
+  sp=W>760?12:W>480?10:8;cols=Math.floor(W/sp);rows=Math.ceil(N/cols);H=rows*sp;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);draw(performance.now())
+}
+function mix(a,b,p){return[Math.round(a[0]+(b[0]-a[0])*p),Math.round(a[1]+(b[1]-a[1])*p),Math.round(a[2]+(b[2]-a[2])*p)]}
+function rgb(h){h=h.replace("#","");return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function draw(now){
+  var a=rgb(css("--agree")),b=rgb(css("--flip")),moving=false,rad=sp*.27;
+  ctx.clearRect(0,0,W,H);
+  for(var k=0;k<N;k++){
+    var p=0;
+    if(flip[k]){var e=reduce.matches?1:Math.min(1,Math.max(0,(now-t0-delay[k])/320));if(e<1)moving=true;p=swapped?e:1-e}
+    var c=mix(a,b,p);
+    ctx.fillStyle="rgba("+c[0]+","+c[1]+","+c[2]+","+(.55+.45*p)+")";
+    ctx.beginPath();ctx.arc((k%cols)*sp+sp/2,Math.floor(k/cols)*sp+sp/2,rad*(1+.35*p),0,6.2832);ctx.fill()
+  }
+  if(moving)raf=requestAnimationFrame(draw)
+}
+btn.addEventListener("click",function(){
+  swapped=!swapped;t0=performance.now();cancelAnimationFrame(raf);draw(t0);
+  btn.textContent=swapped?"Restore the original order":"Swap the answer order";
+  read.textContent=swapped?"380 of 2,400 verdicts changed (15.8%).":"2,400 verdicts, each given with the answers in one order."
+});
+addEventListener("resize",layout);
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){draw(performance.now())});
+layout();
+
+/* bootstrap lab */
+var bb=document.getElementById("boot"),br=document.getElementById("bootread"),hc=document.getElementById("hist"),hx=hc.getContext("2d");
+var data=new Uint8Array(N);for(i=0;i<F;i++)data[i]=1;
+var lo0=.12,hi0=.195,bw=.0025,nb=Math.round((hi0-lo0)/bw),counts,rates,bdone,bq,hW,hH;
+function hsize(){var d=Math.min(window.devicePixelRatio||1,2);hW=hc.parentNode.clientWidth;hH=Math.round(Math.min(280,Math.max(200,hW*.42)));
+  hc.width=Math.round(hW*d);hc.height=Math.round(hH*d);hc.style.height=hH+"px";hx.setTransform(d,0,0,d,0,0)}
+function pct(a,q){return a[Math.min(a.length-1,Math.max(0,Math.floor(q*a.length)))]}
+function hdraw(final){
+  hsize();hx.clearRect(0,0,hW,hH);
+  var ink=css("--ink"),mut=css("--mute"),ag=css("--agree"),fl=css("--flip"),L=26,R=26,T=30,B=30,pw=hW-L-R,ph=hH-T-B,mx=1,k;
+  if(counts)for(k=0;k<nb;k++)mx=Math.max(mx,counts[k]);
+  var sorted=null,a=0,b=0;
+  if(final){sorted=rates.slice().sort(function(x,y){return x-y});a=pct(sorted,.025);b=pct(sorted,.975)}
+  hx.font="12px Bahnschrift,'Segoe UI Variable Display','Helvetica Neue',Arial,sans-serif";hx.textAlign="center";
+  hx.strokeStyle=mut;hx.fillStyle=mut;hx.lineWidth=1;
+  hx.beginPath();hx.moveTo(L,T+ph+.5);hx.lineTo(L+pw,T+ph+.5);hx.stroke();
+  for(var v=.12;v<=.1951;v+=.015){var x=L+(v-lo0)/(hi0-lo0)*pw;hx.beginPath();hx.moveTo(x,T+ph);hx.lineTo(x,T+ph+4);hx.stroke();hx.fillText((v*100).toFixed(1)+"%",x,T+ph+19)}
+  if(counts)for(k=0;k<nb;k++){var c=counts[k],x0=L+k/nb*pw,h=c/mx*ph,mid=lo0+(k+.5)*bw,inside=!final||(mid>=a-bw/2&&mid<=b+bw/2);
+    hx.fillStyle=inside?ag:mut;hx.globalAlpha=inside?1:.45;hx.fillRect(x0+1,T+ph-h,pw/nb-2,h)}
+  hx.globalAlpha=1;
+  var p=F/N,px=L+(p-lo0)/(hi0-lo0)*pw;hx.strokeStyle=fl;hx.lineWidth=2;hx.beginPath();hx.moveTo(px,T-10);hx.lineTo(px,T+ph);hx.stroke();
+  hx.fillStyle=fl;hx.textAlign="left";hx.textAlign="center";hx.fillText("measured 15.8%",px,T-16)
+}
+function bstep(){
+  var n=reduce.matches?1000:60,r2;
+  while(n-->0&&bdone<1000){var cnt=0;for(var j=0;j<N;j++)cnt+=data[Math.floor(Math.random()*N)];
+    r2=cnt/N;rates.push(r2);var bi=Math.floor((r2-lo0)/bw);if(bi>=0&&bi<nb)counts[bi]++;bdone++}
+  if(bdone<1000){hdraw(false);br.textContent="Resampled "+bdone+" of 1,000...";bq=requestAnimationFrame(bstep)}
+  else{hdraw(true);var s2=rates.slice().sort(function(x,y){return x-y}),a=pct(s2,.025),b=pct(s2,.975);
+    var t="Middle 95% of 1,000 resamples: "+(a*100).toFixed(1)+"% to "+(b*100).toFixed(1)+"%.";
+    br.textContent=t;hc.setAttribute("aria-label","Histogram of 1,000 bootstrap flip rates, centred near 15.8 percent. "+t);bb.disabled=false}
+}
+bb.addEventListener("click",function(){cancelAnimationFrame(bq);counts=new Array(nb).fill(0);rates=[];bdone=0;bb.disabled=true;br.textContent="Resampling...";bstep()});
+addEventListener("resize",function(){if(rates&&bdone>=1000)hdraw(true);else hdraw(false)});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){hdraw(!!(rates&&bdone>=1000))});
+hdraw(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About one GPT-4 verdict in six depends on answer order</title>
+<meta name="description" content="380 of 2,400 GPT-4 verdicts changed when the answer order was swapped. What that means for LLM-as-judge evaluations.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-E1RNiKWXeI3MeVY1i0ouvQ53yygMJurT2vBQA2BEv8g='; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><meta property="og:type" content="website"><meta property="og:title" content="About one GPT-4 verdict in six depends on answer order"><meta property="og:description" content="380 of 2,400 GPT-4 verdicts changed when the answer order was swapped. What that means for LLM-as-judge evaluations."><meta property="og:url" content="https://aman-singh01.github.io/order-matters.html"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="A field of teal dots with some raspberry ones, beside the words: I check whether the numbers can be trusted."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/order-matters.html">
+<style>
+:root{--bg:#f1f3ee;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1715;--ink:#e3ebe7;--mute:#9aa8a2;--rule:#27322f;--agree:#5fd0c3;--flip:#ff7ea0;--hollow:#e3ebe7}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.68 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;-webkit-text-size-adjust:100%}
+.d{font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--agree)}
+:focus-visible{outline:3px solid var(--agree);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:9}
+.skip:focus{left:0}
+.w{max-width:72rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.top a{text-decoration:none;display:inline-block;padding:.6rem 0}
+.top .name{font-weight:700;letter-spacing:-.01em}
+.top nav a{margin-left:1.5rem;color:var(--mute)}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+h1{font-weight:700;font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.02;letter-spacing:-.035em;margin:clamp(2rem,6vw,4.5rem) 0 1.4rem;max-width:15ch}
+.lead{font-size:1.2rem;max-width:38rem;margin:0 0 2.2rem;color:var(--mute)}
+.field{margin:0 0 1rem}
+.field canvas{display:block;width:100%;height:auto}
+.ctl{display:flex;gap:1.25rem 1.5rem;align-items:center;flex-wrap:wrap;margin:1.1rem 0 .4rem}
+button{font:inherit;font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.8rem 1.4rem;min-height:44px;cursor:pointer}
+button:hover{background:var(--agree);color:#fff}
+.read{margin:0;font-weight:600}
+.note{color:var(--mute);font-size:.95rem;max-width:44rem;margin:.4rem 0 0}
+.lab{margin:3rem 0 0;max-width:46rem}
+.lab h2{margin-bottom:.8rem}
+.lab canvas{display:block;width:100%;height:auto;margin:1.2rem 0 .2rem}
+.verify{font-size:.97rem;color:var(--mute);margin:0 0 .4rem;max-width:40rem}
+.verify a{color:var(--ink)}
+.pg{font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin:clamp(1.5rem,5vw,3.5rem) 0 1rem;max-width:22ch}
+.prose{max-width:40rem}
+.prose h2{font-size:1.5rem;margin:2.6rem 0 .8rem}
+.prose p,.prose li{margin:0 0 1rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.meta{color:var(--mute);margin:0 0 2rem}
+.back{display:inline-block;padding:.6rem 0;color:var(--mute)}
+table{border-collapse:collapse;width:100%;max-width:46rem;font-size:.97rem;margin:1rem 0 1.5rem}
+th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:1.2rem}
+.wide{max-width:46rem}
+.foot{padding:3rem 0}
+caption.cap{text-align:left;caption-side:bottom}
+.wide svg{max-width:100%}
+.post{margin:0;padding:1.4rem 0;border-top:1px solid var(--rule)}
+.post h3{margin:0 0 .3rem;font-size:1.35rem;letter-spacing:-.02em}
+.post p{margin:0 0 .4rem;color:var(--mute);max-width:40rem}
+section{padding:clamp(3rem,8vw,6rem) 0 0}
+h2{font-weight:700;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 2rem}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.5rem clamp(2rem,6vw,5rem);padding:2.6rem 0;border-top:1px solid var(--rule)}
+.proj h3{font-weight:700;font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 .5rem}
+.proj .tag{margin:0 0 1rem;color:var(--mute)}
+.proj ul{margin:0 0 1rem;padding-left:1.1rem}
+.proj li{margin:.5rem 0;max-width:40rem}
+.proj .limit{font-size:.97rem;color:var(--mute);max-width:40rem}
+.proj .stack{font-size:.97rem;color:var(--mute);margin:0 0 .6rem}
+.links a{display:inline-block;padding:.6rem 0;margin-right:1.4rem;font-weight:700}
+.fig{margin:0;align-self:start}
+.fig svg{width:100%;height:auto;max-width:27rem;display:block;overflow:visible}
+.fig figcaption{font-size:.9rem;color:var(--mute);margin-top:.7rem;max-width:27rem}
+.fl{font:500 12.5px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.fv{font:700 13px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.agree{fill:var(--agree);stroke:var(--agree)}.flip{fill:var(--flip);stroke:var(--flip)}.mute{fill:var(--mute);stroke:var(--mute)}
+rect.agree,rect.flip,rect.mute,circle.agree,circle.flip,circle.mute{stroke:none}
+.iv{stroke-width:3;fill:none}.pt{stroke:none}.hollow{fill:none;stroke:var(--hollow);stroke-width:1.5}
+.axis{stroke:var(--mute);stroke-width:1;fill:none}
+text.fl,text.fv{stroke:none}
+.tick{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem 3rem}
+.habits h3{font-size:1.2rem;margin:0 0 .4rem;letter-spacing:-.015em}
+.habits p{margin:0;color:var(--mute);max-width:24rem}
+dl{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:.25rem 2rem;margin:0}
+dt{font-weight:700}dd{margin:0 0 1.1rem;max-width:42rem}
+footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
+@media (max-width:52rem){.proj{grid-template-columns:1fr}dl{grid-template-columns:1fr}dd{margin-bottom:1.2rem}.top nav a{margin:0 1.2rem 0 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="w">
+<header class="top d"><a class="name" href="./">Aman Singh Rajpoot</a>
+<nav aria-label="Sections"><a href="./#work">Work</a><a href="./#writing">Writing</a><a href="./#background">Background</a><a href="./#contact">Contact</a></nav></header>
+<main id="main">
+<h1 class="pg d">About one GPT-4 verdict in six depends on answer order</h1>
+<p class="meta">What 380 flips out of 2,400 means for anyone who uses a language model as a judge.</p>
+<div class="prose">
+<p>Evaluations increasingly use one model to grade another. Before trusting that grader, two questions are cheap to ask: does it agree with people, and does it give the same verdict when the answers are shown in the other order? I asked both of GPT-4 on MT-Bench, using 3,355 expert votes and 2,400 GPT-4 verdicts, with a small library I wrote, judgemeter.</p>
+<h2 class="d">It agrees with experts as much as experts agree with each other</h2>
+<p>Agreement corrected for chance (Cohen's kappa) was 0.48 between GPT-4 and the experts, and 0.47 between pairs of experts. The 95% intervals, 0.46 to 0.51 and 0.44 to 0.50, overlap, so the data cannot separate them. Raw agreement of 66% sounds weak until you see that two experts agree only 65.5% of the time. The task is subjective, and reporting a judge's agreement without a human baseline makes it look worse than it is.</p>
+<h2 class="d">But the verdict changes when the order does</h2>
+<p>In 380 of 2,400 comparisons, 15.8%, GPT-4 picked a different winner once the two answers were swapped. The dataset records those as ties. If an evaluation shows each pair in one fixed order, that noise goes straight into the score, and nothing on the report reveals it.</p>
+<h2 class="d">What to do about it</h2>
+<ul>
+<li>Judge both orders and keep only the verdicts that match, or at least report how many did not.</li>
+<li>Compare against a human baseline before deciding a judge is too weak.</li>
+<li>State the tie policy. Dropping ties moved kappa from 0.48 to 0.71 for GPT-4 and from 0.47 to 0.65 for experts, so the policy shifts a win rate more than the choice of judge does.</li>
+</ul>
+<h2 class="d">What this does not show</h2>
+<p>It is one dataset, one judge and one point in time. A different judge, task or prompt could behave differently, and I have not yet repeated the study on a second dataset. It shows that the check is worth running on your own judge, not that every judge flips one time in six.</p>
+<p>The study script and results are in the <a href="https://github.com/aman-singh01/judgemeter/blob/main/examples/mt_bench/README.md">judgemeter repository</a>, and the library is on <a href="https://pypi.org/project/judgemeter">PyPI</a>. The data is the MT-Bench human judgments dataset (CC BY 4.0).</p>
+</div>
+<p class="foot"><a class="back d" href="./#work">Back to the portfolio</a></p>
+</main>
+</div>
+</body>
+</html>

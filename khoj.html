@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khoj case study: does the search find people?</title>
+<meta name="description" content="Measuring a missing-persons search on synthetic names: what failed at scale, what changed, and what the numbers do not show.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-E1RNiKWXeI3MeVY1i0ouvQ53yygMJurT2vBQA2BEv8g='; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><meta property="og:type" content="website"><meta property="og:title" content="Khoj case study: does the search find people?"><meta property="og:description" content="Measuring a missing-persons search on synthetic names: what failed at scale, what changed, and what the numbers do not show."><meta property="og:url" content="https://aman-singh01.github.io/khoj.html"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="A field of teal dots with some raspberry ones, beside the words: I check whether the numbers can be trusted."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/khoj.html">
+<style>
+:root{--bg:#f1f3ee;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1715;--ink:#e3ebe7;--mute:#9aa8a2;--rule:#27322f;--agree:#5fd0c3;--flip:#ff7ea0;--hollow:#e3ebe7}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.68 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;-webkit-text-size-adjust:100%}
+.d{font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--agree)}
+:focus-visible{outline:3px solid var(--agree);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:9}
+.skip:focus{left:0}
+.w{max-width:72rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.top a{text-decoration:none;display:inline-block;padding:.6rem 0}
+.top .name{font-weight:700;letter-spacing:-.01em}
+.top nav a{margin-left:1.5rem;color:var(--mute)}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+h1{font-weight:700;font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.02;letter-spacing:-.035em;margin:clamp(2rem,6vw,4.5rem) 0 1.4rem;max-width:15ch}
+.lead{font-size:1.2rem;max-width:38rem;margin:0 0 2.2rem;color:var(--mute)}
+.field{margin:0 0 1rem}
+.field canvas{display:block;width:100%;height:auto}
+.ctl{display:flex;gap:1.25rem 1.5rem;align-items:center;flex-wrap:wrap;margin:1.1rem 0 .4rem}
+button{font:inherit;font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.8rem 1.4rem;min-height:44px;cursor:pointer}
+button:hover{background:var(--agree);color:#fff}
+.read{margin:0;font-weight:600}
+.note{color:var(--mute);font-size:.95rem;max-width:44rem;margin:.4rem 0 0}
+.lab{margin:3rem 0 0;max-width:46rem}
+.lab h2{margin-bottom:.8rem}
+.lab canvas{display:block;width:100%;height:auto;margin:1.2rem 0 .2rem}
+.verify{font-size:.97rem;color:var(--mute);margin:0 0 .4rem;max-width:40rem}
+.verify a{color:var(--ink)}
+.pg{font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin:clamp(1.5rem,5vw,3.5rem) 0 1rem;max-width:22ch}
+.prose{max-width:40rem}
+.prose h2{font-size:1.5rem;margin:2.6rem 0 .8rem}
+.prose p,.prose li{margin:0 0 1rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.meta{color:var(--mute);margin:0 0 2rem}
+.back{display:inline-block;padding:.6rem 0;color:var(--mute)}
+table{border-collapse:collapse;width:100%;max-width:46rem;font-size:.97rem;margin:1rem 0 1.5rem}
+th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:1.2rem}
+.wide{max-width:46rem}
+.foot{padding:3rem 0}
+caption.cap{text-align:left;caption-side:bottom}
+.wide svg{max-width:100%}
+.post{margin:0;padding:1.4rem 0;border-top:1px solid var(--rule)}
+.post h3{margin:0 0 .3rem;font-size:1.35rem;letter-spacing:-.02em}
+.post p{margin:0 0 .4rem;color:var(--mute);max-width:40rem}
+section{padding:clamp(3rem,8vw,6rem) 0 0}
+h2{font-weight:700;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 2rem}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.5rem clamp(2rem,6vw,5rem);padding:2.6rem 0;border-top:1px solid var(--rule)}
+.proj h3{font-weight:700;font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 .5rem}
+.proj .tag{margin:0 0 1rem;color:var(--mute)}
+.proj ul{margin:0 0 1rem;padding-left:1.1rem}
+.proj li{margin:.5rem 0;max-width:40rem}
+.proj .limit{font-size:.97rem;color:var(--mute);max-width:40rem}
+.proj .stack{font-size:.97rem;color:var(--mute);margin:0 0 .6rem}
+.links a{display:inline-block;padding:.6rem 0;margin-right:1.4rem;font-weight:700}
+.fig{margin:0;align-self:start}
+.fig svg{width:100%;height:auto;max-width:27rem;display:block;overflow:visible}
+.fig figcaption{font-size:.9rem;color:var(--mute);margin-top:.7rem;max-width:27rem}
+.fl{font:500 12.5px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.fv{font:700 13px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.agree{fill:var(--agree);stroke:var(--agree)}.flip{fill:var(--flip);stroke:var(--flip)}.mute{fill:var(--mute);stroke:var(--mute)}
+rect.agree,rect.flip,rect.mute,circle.agree,circle.flip,circle.mute{stroke:none}
+.iv{stroke-width:3;fill:none}.pt{stroke:none}.hollow{fill:none;stroke:var(--hollow);stroke-width:1.5}
+.axis{stroke:var(--mute);stroke-width:1;fill:none}
+text.fl,text.fv{stroke:none}
+.tick{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem 3rem}
+.habits h3{font-size:1.2rem;margin:0 0 .4rem;letter-spacing:-.015em}
+.habits p{margin:0;color:var(--mute);max-width:24rem}
+dl{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:.25rem 2rem;margin:0}
+dt{font-weight:700}dd{margin:0 0 1.1rem;max-width:42rem}
+footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
+@media (max-width:52rem){.proj{grid-template-columns:1fr}dl{grid-template-columns:1fr}dd{margin-bottom:1.2rem}.top nav a{margin:0 1.2rem 0 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="w">
+<header class="top d"><a class="name" href="./">Aman Singh Rajpoot</a>
+<nav aria-label="Sections"><a href="./#work">Work</a><a href="./#writing">Writing</a><a href="./#background">Background</a><a href="./#contact">Contact</a></nav></header>
+<main id="main">
+<h1 class="pg d">Khoj: measuring whether a missing-persons search finds people</h1>
+<p class="meta">A case study. Every number comes from the evaluation write-up in the repository and can be reproduced with <code>npm run eval:matching</code>.</p>
+<div class="prose">
+<h2 class="d">The problem</h2>
+<p>After floods, families search a public board for relatives. Names are written in Devanagari or Latin letters, and the Latin spelling varies: "Arati Shresta" and "Aarati Shrestha" are the same person. A search that misses someone because of spelling does real harm. A search that shows 60 loosely related people for someone who is not there hides the answer "not here".</p>
+<p>I built Khoj as a volunteer board with Next.js and Postgres. Its core claim was fuzzy name search, and I had never measured it.</p>
+<h2 class="d">What I measured first</h2>
+<p>I wrote an evaluation that runs the real search code, including the database step, against an in-memory Postgres.</p>
+<ul>
+<li><strong>Data:</strong> made-up names only: 59 given names and 48 surnames, some with a middle name. No real people and nothing from the live site.</li>
+<li><strong>Queries:</strong> misspellings generated by rule (vowel variants, sh and s, one-letter slips, two changes per word, swapped word order), 109 hand-written variants of 34 common names, and queries for people who are not in the database.</li>
+<li><strong>Sizes:</strong> 500, 5,000 and 20,000 records, because a board grows during a disaster.</li>
+<li><strong>Baseline:</strong> every typed word must appear in the stored name, which is what a plain database filter does.</li>
+</ul>
+<h2 class="d">What it found</h2>
+<p>The matching logic was fine. The step before it was not. The database first picks a short list of candidates, and that step quietly dropped the right person once the board grew.</p>
+<ul>
+<li>At 500 records, 97% of misspelt names were in the top 10.</li>
+<li>At 5,000 records that fell to 69.5%, and 21% were not found at all.</li>
+<li>At 20,000 records, even a correctly spelt full name was found only 36.7% of the time.</li>
+<li>For someone not in the database, the search always returned the maximum of 60 results.</li>
+</ul>
+<p>Ranking every record directly, skipping the candidate step, scored 100% on vowel, aspiration, one-letter and word-order variants at 5,000 records. That pointed at the candidate step, not the ranking.</p>
+<h2 class="d">What I changed</h2>
+<ol>
+<li>A broader candidate step that matches on word fragments and orders candidates by how many fragments match.</li>
+<li>A spelling-independent key for words (sh and s, ph and f, v and b, doubled letters) and a score aligned word by word.</li>
+<li>A stricter cut-off, 0.3 to 0.6, chosen from a threshold sweep instead of by feel.</li>
+<li>A Latin-letter form of each name stored with the record, so a Devanagari query finds a Latin-stored name and the reverse.</li>
+<li>A cheaper SQL substring test, after my first version made search about four times slower.</li>
+</ol>
+</div>
+<h2 class="d">Results</h2>
+<figure class="fig wide"><svg viewBox="0 0 360 286" role="img" aria-label="Before and after the change, on synthetic names. Correctly spelt full name in the top 10 at 20,000 records: 36.7 percent before, 100 after. Hand-written variants in the top 10 at 20,000 records: 89.0 before, 100 after. Hand-written variants ranked first: 84.4 before, 94.5 after. Misspelt names in the top 10 at 5,000 records: 69.5 before, 81.7 after."><text x="8" y="18" class="fl">Correct full name, top 10 (20,000 records)</text><rect x="0" y="25" width="106.4" height="13" rx="2" class="mute"/><text x="114.4" y="36" class="fv">36.7%</text><rect x="0" y="43" width="290.0" height="13" rx="2" class="agree"/><text x="298.0" y="54" class="fv">100%</text><text x="8" y="88" class="fl">Hand-written variants, top 10 (20,000 records)</text><rect x="0" y="95" width="258.1" height="13" rx="2" class="mute"/><text x="266.1" y="106" class="fv">89.0%</text><rect x="0" y="113" width="290.0" height="13" rx="2" class="agree"/><text x="298.0" y="124" class="fv">100%</text><text x="8" y="158" class="fl">Hand-written variants, top 1 (20,000 records)</text><rect x="0" y="165" width="244.8" height="13" rx="2" class="mute"/><text x="252.8" y="176" class="fv">84.4%</text><rect x="0" y="183" width="274.1" height="13" rx="2" class="agree"/><text x="282.1" y="194" class="fv">94.5%</text><text x="8" y="228" class="fl">Misspelt names, top 10 (5,000 records)</text><rect x="0" y="235" width="201.5" height="13" rx="2" class="mute"/><text x="209.5" y="246" class="fv">69.5%</text><rect x="0" y="253" width="236.9" height="13" rx="2" class="agree"/><text x="244.9" y="264" class="fv">81.7%</text><line x1="0" y1="6" x2="0" y2="272" class="axis"/></svg><figcaption>Synthetic names. Grey is before the change, teal is after. Bars start at zero.</figcaption></figure>
+<table>
+<caption class="note cap">Other measures from the same evaluation.</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th></tr></thead>
+<tbody>
+<tr><td>Results shown for a person not in the database (5,000 records)</td><td class="n">60 every time</td><td class="n">3.7 on average</td></tr>
+<tr><td>Devanagari query for a Latin-stored name</td><td class="n">0 of 10</td><td class="n">10 of 10</td></tr>
+<tr><td>Median search time, 5,000 records</td><td class="n">43 ms</td><td class="n">96 ms</td></tr>
+<tr><td>Median search time, 20,000 records</td><td class="n">204 ms</td><td class="n">184 ms</td></tr>
+</tbody></table>
+<div class="prose">
+<h2 class="d">What it does not show</h2>
+<ul>
+<li><strong>The remaining misses are mostly ambiguous.</strong> The 81.7% at 5,000 records includes queries with only a surname or only a given name, where many people legitimately match. Two changes per word are also hard.</li>
+<li><strong>Searching for someone absent is not solved.</strong> At 5,000 records, 80% of absent-person searches still show at least one result, and the best result scored 0.9 or more for 8% of them: a different person with a near-identical name. A searcher still has to check.</li>
+<li><strong>No real users yet, and no native-speaker review.</strong> I wrote the 34 name variants and the Devanagari transliteration myself. Ten Devanagari queries show that the idea works, not how well.</li>
+<li><strong>Speed was measured on an embedded database on a laptop,</strong> not a real Postgres server. Past tens of thousands of records the candidate step needs an index. Search at 5,000 records got slower, from 43 to 96 ms.</li>
+</ul>
+<h2 class="d">What I learned</h2>
+<p>Measure the whole path a user touches, not just the clever part. The ranking looked good in isolation; the loss was in a database query nobody had tested at size. The second lesson was smaller: a fix that improved accuracy made search four times slower, and I only knew because I measured speed too.</p>
+<p><a href="https://github.com/aman-singh01/khoj-nepal-floods/blob/main/docs/CASE_STUDY.md">Case study in the repository</a>, <a href="https://github.com/aman-singh01/khoj-nepal-floods/blob/main/docs/MATCHING_EVAL.md">full evaluation tables</a> and the <a href="https://khoj-nepal-floods.vercel.app">live app</a>.</p>
+</div>
+<p class="foot"><a class="back d" href="./#work">Back to the portfolio</a></p>
+</main>
+</div>
+</body>
+</html>

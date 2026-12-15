@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khoj case study: does the search find people?</title>
 <meta name="description" content="Measuring a missing-persons search on synthetic names: what failed at scale, what changed, and what the numbers do not show.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-E1RNiKWXeI3MeVY1i0ouvQ53yygMJurT2vBQA2BEv8g='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-14Cev8orBfXzAPQ4QvQ4Mp8ARj+nitZChUKOTuy6xVI='; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,"><meta property="og:type" content="website"><meta property="og:title" content="Khoj case study: does the search find people?"><meta property="og:description" content="Measuring a missing-persons search on synthetic names: what failed at scale, what changed, and what the numbers do not show."><meta property="og:url" content="https://aman-singh01.github.io/khoj.html"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="A field of teal dots with some raspberry ones, beside the words: I check whether the numbers can be trusted."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/khoj.html">
 <style>
 :root{--bg:#f1f3ee;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color-scheme:light dark}
@@ -52,6 +52,29 @@ th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(
 th{font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:1.2rem}
 .wide{max-width:46rem}
+fieldset.ctrl{border:0;margin:0 1.6rem 1rem 0;padding:0;display:inline-block;vertical-align:top}
+fieldset.ctrl legend{font-weight:700;padding:0;margin-bottom:.35rem;font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
+.ctrl label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-right:1rem;cursor:pointer}
+.ctrl input{width:1.1rem;height:1.1rem;accent-color:var(--agree)}
+.chart{margin:.6rem 0 0;max-width:46rem}
+.chart svg{width:100%;height:auto;display:block}
+.chart .read{margin:.6rem 0 0;font-size:.97rem;min-height:3.2em}
+.gl{stroke:var(--rule);stroke-width:1}
+.band{stroke:none;opacity:.18}
+.line{fill:none;stroke-width:2.4}
+.s13{fill:var(--mute);stroke:var(--mute)}.s23{fill:var(--agree);stroke:var(--agree)}
+.band.s13,.band.s23{stroke:none}
+.line.s13,.line.s23{fill:none}
+.chart{margin-bottom:1.5rem}
+.dot{stroke:var(--bg);stroke-width:1.5}
+.dot:hover,.dot:focus{stroke:var(--ink);stroke-width:2.5;outline:none}
+.s13t{fill:var(--mute);stroke:none}.s23t{fill:var(--agree);stroke:none}
+.diag{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.gap{stroke:var(--flip);stroke-width:2;opacity:.6}
+details.tab{margin:1rem 0 0;max-width:46rem}
+details.tab summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details.tab table{margin-top:.2rem}
+
 .foot{padding:3rem 0}
 caption.cap{text-align:left;caption-side:bottom}
 .wide svg{max-width:100%}

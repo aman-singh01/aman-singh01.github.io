@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC flight delays: when delays happen and how far a model can be trusted</title>
+<meta name="description" content="Interactive charts of 2013 and 2023 NYC flight delays by hour with 95% intervals, and how a delay-risk model aged over ten years.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-14Cev8orBfXzAPQ4QvQ4Mp8ARj+nitZChUKOTuy6xVI='; script-src 'sha256-GzyEnqWvbGJ7woCpwyt65q04STfkUrGPeLBMRHtumgM='; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><meta property="og:type" content="website"><meta property="og:title" content="NYC flight delays: when delays happen and how far a model can be trusted"><meta property="og:description" content="Interactive charts of 2013 and 2023 NYC flight delays by hour with 95% intervals, and how a delay-risk model aged over ten years."><meta property="og:url" content="https://aman-singh01.github.io/flights.html"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="A field of teal dots with some raspberry ones, beside the words: I check whether the numbers can be trusted."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/flights.html">
+<style>
+:root{--bg:#f1f3ee;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1715;--ink:#e3ebe7;--mute:#9aa8a2;--rule:#27322f;--agree:#5fd0c3;--flip:#ff7ea0;--hollow:#e3ebe7}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.68 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;-webkit-text-size-adjust:100%}
+.d{font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--agree)}
+:focus-visible{outline:3px solid var(--agree);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:9}
+.skip:focus{left:0}
+.w{max-width:72rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.top a{text-decoration:none;display:inline-block;padding:.6rem 0}
+.top .name{font-weight:700;letter-spacing:-.01em}
+.top nav a{margin-left:1.5rem;color:var(--mute)}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+h1{font-weight:700;font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.02;letter-spacing:-.035em;margin:clamp(2rem,6vw,4.5rem) 0 1.4rem;max-width:15ch}
+.lead{font-size:1.2rem;max-width:38rem;margin:0 0 2.2rem;color:var(--mute)}
+.field{margin:0 0 1rem}
+.field canvas{display:block;width:100%;height:auto}
+.ctl{display:flex;gap:1.25rem 1.5rem;align-items:center;flex-wrap:wrap;margin:1.1rem 0 .4rem}
+button{font:inherit;font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.8rem 1.4rem;min-height:44px;cursor:pointer}
+button:hover{background:var(--agree);color:#fff}
+.read{margin:0;font-weight:600}
+.note{color:var(--mute);font-size:.95rem;max-width:44rem;margin:.4rem 0 0}
+.lab{margin:3rem 0 0;max-width:46rem}
+.lab h2{margin-bottom:.8rem}
+.lab canvas{display:block;width:100%;height:auto;margin:1.2rem 0 .2rem}
+.verify{font-size:.97rem;color:var(--mute);margin:0 0 .4rem;max-width:40rem}
+.verify a{color:var(--ink)}
+.pg{font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin:clamp(1.5rem,5vw,3.5rem) 0 1rem;max-width:22ch}
+.prose{max-width:40rem}
+.prose h2{font-size:1.5rem;margin:2.6rem 0 .8rem}
+.prose p,.prose li{margin:0 0 1rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.meta{color:var(--mute);margin:0 0 2rem}
+.back{display:inline-block;padding:.6rem 0;color:var(--mute)}
+table{border-collapse:collapse;width:100%;max-width:46rem;font-size:.97rem;margin:1rem 0 1.5rem}
+th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:1.2rem}
+.wide{max-width:46rem}
+fieldset.ctrl{border:0;margin:0 1.6rem 1rem 0;padding:0;display:inline-block;vertical-align:top}
+fieldset.ctrl legend{font-weight:700;padding:0;margin-bottom:.35rem;font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
+.ctrl label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-right:1rem;cursor:pointer}
+.ctrl input{width:1.1rem;height:1.1rem;accent-color:var(--agree)}
+.chart{margin:.6rem 0 0;max-width:46rem}
+.chart svg{width:100%;height:auto;display:block}
+.chart .read{margin:.6rem 0 0;font-size:.97rem;min-height:3.2em}
+.gl{stroke:var(--rule);stroke-width:1}
+.band{stroke:none;opacity:.18}
+.line{fill:none;stroke-width:2.4}
+.s13{fill:var(--mute);stroke:var(--mute)}.s23{fill:var(--agree);stroke:var(--agree)}
+.band.s13,.band.s23{stroke:none}
+.line.s13,.line.s23{fill:none}
+.chart{margin-bottom:1.5rem}
+.dot{stroke:var(--bg);stroke-width:1.5}
+.dot:hover,.dot:focus{stroke:var(--ink);stroke-width:2.5;outline:none}
+.s13t{fill:var(--mute);stroke:none}.s23t{fill:var(--agree);stroke:none}
+.diag{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.gap{stroke:var(--flip);stroke-width:2;opacity:.6}
+details.tab{margin:1rem 0 0;max-width:46rem}
+details.tab summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details.tab table{margin-top:.2rem}
+
+.foot{padding:3rem 0}
+caption.cap{text-align:left;caption-side:bottom}
+.wide svg{max-width:100%}
+.post{margin:0;padding:1.4rem 0;border-top:1px solid var(--rule)}
+.post h3{margin:0 0 .3rem;font-size:1.35rem;letter-spacing:-.02em}
+.post p{margin:0 0 .4rem;color:var(--mute);max-width:40rem}
+section{padding:clamp(3rem,8vw,6rem) 0 0}
+h2{font-weight:700;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 2rem}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.5rem clamp(2rem,6vw,5rem);padding:2.6rem 0;border-top:1px solid var(--rule)}
+.proj h3{font-weight:700;font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 .5rem}
+.proj .tag{margin:0 0 1rem;color:var(--mute)}
+.proj ul{margin:0 0 1rem;padding-left:1.1rem}
+.proj li{margin:.5rem 0;max-width:40rem}
+.proj .limit{font-size:.97rem;color:var(--mute);max-width:40rem}
+.proj .stack{font-size:.97rem;color:var(--mute);margin:0 0 .6rem}
+.links a{display:inline-block;padding:.6rem 0;margin-right:1.4rem;font-weight:700}
+.fig{margin:0;align-self:start}
+.fig svg{width:100%;height:auto;max-width:27rem;display:block;overflow:visible}
+.fig figcaption{font-size:.9rem;color:var(--mute);margin-top:.7rem;max-width:27rem}
+.fl{font:500 12.5px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.fv{font:700 13px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.agree{fill:var(--agree);stroke:var(--agree)}.flip{fill:var(--flip);stroke:var(--flip)}.mute{fill:var(--mute);stroke:var(--mute)}
+rect.agree,rect.flip,rect.mute,circle.agree,circle.flip,circle.mute{stroke:none}
+.iv{stroke-width:3;fill:none}.pt{stroke:none}.hollow{fill:none;stroke:var(--hollow);stroke-width:1.5}
+.axis{stroke:var(--mute);stroke-width:1;fill:none}
+text.fl,text.fv{stroke:none}
+.tick{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem 3rem}
+.habits h3{font-size:1.2rem;margin:0 0 .4rem;letter-spacing:-.015em}
+.habits p{margin:0;color:var(--mute);max-width:24rem}
+dl{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:.25rem 2rem;margin:0}
+dt{font-weight:700}dd{margin:0 0 1.1rem;max-width:42rem}
+footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
+@media (max-width:52rem){.proj{grid-template-columns:1fr}dl{grid-template-columns:1fr}dd{margin-bottom:1.2rem}.top nav a{margin:0 1.2rem 0 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="w">
+<header class="top d"><a class="name" href="./">Aman Singh Rajpoot</a>
+<nav aria-label="Sections"><a href="./#work">Work</a><a href="./#writing">Writing</a><a href="./#background">Background</a><a href="./#contact">Contact</a></nav></header>
+<main id="main">
+<h1 class="pg d">NYC flight delays: when delays happen, and how far a model can be trusted</h1>
+<p class="meta">336,776 flights leaving Newark, JFK and LaGuardia in 2013 and 435,352 in 2023, analysed in SQL and Python. Late means arriving 15 or more minutes after schedule. Every number on this page is read from the project's own data and results files.</p>
+<div class="prose">
+<h2 class="d">Delays build through the day</h2>
+<p>Choose a year and an airport, then hover over or tab to a point to read it. The shaded band is a 95% interval, so you can see when a difference between two hours could just be noise. Hours with fewer than 100 flights are left out.</p>
+</div>
+<div class="chart">
+<fieldset class="ctrl"><legend>Year</legend>
+<label><input type="radio" name="yr" value="2013">2013</label><label><input type="radio" name="yr" value="2023">2023</label><label><input type="radio" name="yr" value="both" checked>Both</label></fieldset>
+<fieldset class="ctrl"><legend>Airport</legend>
+<label><input type="radio" name="ap" value="All" checked>All three</label><label><input type="radio" name="ap" value="EWR">Newark</label><label><input type="radio" name="ap" value="JFK">JFK</label><label><input type="radio" name="ap" value="LGA">LaGuardia</label></fieldset>
+<svg id="c1" viewBox="0 0 720 340" role="group" aria-label="Line chart of the share of late flights by scheduled hour, with 95 percent intervals. Each point can be focused to read its value."></svg>
+<p class="read" id="r1" role="status"></p>
+<details class="tab"><summary>Show the numbers as a table</summary><div id="t1"></div></details>
+<noscript><p class="note">Without JavaScript: in 2013 the worst hour was 9 pm (37.4% late); in 2023 it was 11 pm (38.9%). Flights before 8 am were late 11.9% of the time in 2013 and 12.2% in 2023.</p></noscript>
+</div>
+<div class="prose">
+<p>In both years flights before 8 am were the most reliable: 11.9% late in 2013 and 12.2% in 2023, against 26.7% and 22.8% for later departures. A plausible reason, which this data cannot prove, is lateness being passed along. When an aircraft's previous leg arrived late, its next departure was late 62.8% of the time, against 22.9% after an on-time arrival. With clear weather at both airports the gap is still 56.9% against 18.1%.</p>
+<h2 class="d">A model that ranks risk, and how it aged</h2>
+<p>I fitted a logistic regression on information a traveller knows before departure: hour, weekday, month, airport, airline and whether the same aircraft's previous leg was late. I scored it on whole days it never saw, because flights on the same day share weather and disruption. Then I scored the 2013 model on 2023, ten years later.</p>
+</div>
+<div class="chart">
+<fieldset class="ctrl"><legend>Test</legend>
+<label><input type="radio" name="cal" value="a13" checked>2013, unseen days</label><label><input type="radio" name="cal" value="a23">2023, unseen days</label><label><input type="radio" name="cal" value="b">2013 model on 2023</label></fieldset>
+<svg id="c2" viewBox="0 0 440 440" role="group" aria-label="Calibration chart: predicted late rate against actual late rate for ten risk groups. Each point can be focused to read its value."></svg>
+<p class="read" id="r2" role="status"></p>
+</div>
+<div class="prose">
+<p>The dashed line is a perfectly calibrated model. On unseen days from the same year the points hug it. Ten years later they do not: the 2013 model under-predicts the safest flights and over-predicts the riskiest ones, partly because 2023 had fewer delays overall.</p>
+</div>
+<table>
+<caption class="note cap">Ranking quality (AUC: 0.5 is a coin flip, 1.0 is perfect) as inputs are added.</caption>
+<thead><tr><th scope="col">Inputs</th><th scope="col" class="n">2013, unseen days</th><th scope="col" class="n">2013 model on 2023</th></tr></thead>
+<tbody>
+<tr><td>Hour of day</td><td class="n">0.635</td><td class="n">0.614</td></tr>
+<tr><td>Add weekday, month</td><td class="n">0.664</td><td class="n">0.618</td></tr>
+<tr><td>Add airport, airline</td><td class="n">0.678</td><td class="n">0.624</td></tr>
+<tr><td>Add previous leg late?</td><td class="n">0.690</td><td class="n">0.645</td></tr>
+<tr><td>Add weather at departure</td><td class="n">0.703</td><td class="n">0.662</td></tr>
+<tr><td>Gradient boosting on the same inputs</td><td class="n">0.691</td><td class="n">0.642</td></tr>
+
+</tbody></table>
+<div class="prose">
+<p>Each ingredient adds a little, and a gradient-boosted model on the same inputs does not beat the simple one. Weather at departure helps the score but is not offered in the live tool, because a traveller does not know it in advance. Over several random day splits the 2013 score moved between 0.674 and 0.694, so a single figure overstates how precisely it is known.</p>
+<h2 class="d">What it does not show</h2>
+<ul>
+<li><strong>A modest ranker, not a forecast.</strong> Delays depend on things that are not in the file, such as air-traffic holds, crew and weather at the far airport.</li>
+<li><strong>Association, not cause.</strong> The flights file has no delay causes, so this says when delays happen, not why.</li>
+<li><strong>Two single years and three airports.</strong> The 2023 data is the equivalent public data set, and the two years are not a trend.</li>
+<li><strong>Shared causes are not ruled out.</strong> The cascade test checks weather at the New York airports, but not weather at the far airport or other causes two flights might share.</li>
+</ul>
+<p>The numbers on this page come from <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/results_model.txt">the model results</a> and <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/results_compare_years.txt">the year comparison</a>. A test in CI, <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/tests/test_readme_numbers.py">test_readme_numbers.py</a>, checks every number in the project's README against them. The <a href="https://aman-singh01.github.io/nyc-flight-delays-sql/">full dashboard</a> has a "Check a flight" tool, and the <a href="https://github.com/aman-singh01/nyc-flight-delays-sql">code</a> is public.</p>
+</div>
+<p class="foot"><a class="back d" href="./#work">Back to the portfolio</a></p>
+</main>
+</div>
+<script>
+(function(){
+var D={"hr":{"2013":{"All":[[5,1940,203],[6,25447,3022],[7,22475,2703],[8,26734,4371],[9,19931,3406],[10,16370,3026],[11,15689,2907],[12,17744,3671],[13,19457,4605],[14,21022,5573],[15,23082,6994],[16,22045,6679],[17,23667,7920],[18,21072,7057],[19,20507,7162],[20,16061,5693],[21,10503,3926],[22,2558,868],[23,1042,314]],"EWR":[[5,889,79],[6,10928,1312],[7,8521,1163],[8,9084,1734],[9,5973,1083],[10,6550,1193],[11,4888,830],[12,6938,1523],[13,8851,2221],[14,6776,2010],[15,8455,2814],[16,7290,2456],[17,8366,3087],[18,6845,2647],[19,5713,2414],[20,6760,2589],[21,4216,1661],[22,61,24],[23,23,7]],"JFK":[[5,745,80],[6,6184,831],[7,6958,774],[8,10626,1601],[9,6402,1159],[10,4620,839],[11,2938,522],[12,4981,920],[13,4211,854],[14,7657,1907],[15,7950,2296],[16,8411,2183],[17,8528,2505],[18,7708,2268],[19,8369,2642],[20,6060,2056],[21,3406,1322],[22,2306,783],[23,1019,307]],"LGA":[[5,306,44],[6,8335,879],[7,6996,766],[8,7024,1036],[9,7556,1164],[10,5200,994],[11,7863,1555],[12,5825,1228],[13,6395,1530],[14,6589,1656],[15,6677,1884],[16,6344,2040],[17,6773,2328],[18,6519,2142],[19,6425,2106],[20,3241,1048],[21,2881,943],[22,191,61],[23,0,0]]},"2023":{"All":[[5,3214,424],[6,28376,3226],[7,29436,3822],[8,28609,3983],[9,31147,4704],[10,23398,3781],[11,25640,4057],[12,21005,3542],[13,23767,5013],[14,25927,6017],[15,28369,6873],[16,25525,6320],[17,26706,7611],[18,24975,7107],[19,26436,7880],[20,23453,7292],[21,19696,5847],[22,6874,2319],[23,265,103]],"EWR":[[5,1857,230],[6,10311,1313],[7,10464,1430],[8,7791,1273],[9,8991,1382],[10,8577,1458],[11,7553,1287],[12,4534,761],[13,7089,1455],[14,7720,1973],[15,8922,2339],[16,8273,2250],[17,7895,2381],[18,9098,2758],[19,8555,2762],[20,8353,2809],[21,6700,2222],[22,1699,647],[23,16,7]],"JFK":[[5,866,139],[6,6611,822],[7,9004,1252],[8,10558,1685],[9,10973,2013],[10,5337,1138],[11,7472,1152],[12,6267,1207],[13,6733,1702],[14,8031,1907],[15,9632,2374],[16,7422,1745],[17,8284,2513],[18,6516,1988],[19,8181,2459],[20,6847,2284],[21,6472,2186],[22,4189,1362],[23,225,88]],"LGA":[[5,491,55],[6,11454,1091],[7,9968,1140],[8,10260,1025],[9,11183,1309],[10,9484,1185],[11,10615,1618],[12,10204,1574],[13,9945,1856],[14,10176,2137],[15,9815,2160],[16,9830,2325],[17,10527,2717],[18,9361,2361],[19,9700,2659],[20,8253,2199],[21,6524,1439],[22,986,310],[23,24,8]]}},"cal":{"a13":[[7.3,8.6,6495],[11.1,11.9,6494],[14.1,13.9,6494],[16.9,16.8,6494],[19.8,18.0,6494],[23.0,21.5,6494],[26.7,23.7,6494],[31.3,28.7,6494],[37.5,36.0,6494],[53.8,53.0,6494]],"a23":[[6.9,6.3,8418],[10.2,9.1,8417],[12.6,11.9,8417],[15.1,14.0,8417],[17.6,17.3,8418],[20.5,19.3,8417],[24.1,24.1,8417],[28.4,29.4,8417],[34.7,36.9,8417],[50.8,53.6,8418]],"b":[[7.5,12.0,42282],[11.1,13.4,42282],[13.8,14.8,42282],[16.2,15.7,42281],[18.7,17.2,42282],[21.5,18.9,42282],[24.6,21.1,42281],[28.2,24.9,42282],[33.5,30.1,42282],[48.6,44.6,42282]]}},Z=1.96;
+function wil(f,d){if(!f)return[0,0,0];var p=d/f,z2=Z*Z,den=1+z2/f,c=(p+z2/(2*f))/den,m=Z*Math.sqrt(p*(1-p)/f+z2/(4*f*f))/den;return[p,c-m,c+m]}
+function hl(h){return h===12?"12 pm":h===0?"12 am":h<12?h+" am":(h-12)+" pm"}
+function pc(x){return (x*100).toFixed(1)+"%"}
+function val(name){var e=document.querySelector('input[name="'+name+'"]:checked');return e?e.value:null}
+var NS="http://www.w3.org/2000/svg";
+/* ---------- chart 1 ---------- */
+var c1=document.getElementById("c1"),r1=document.getElementById("r1"),t1=document.getElementById("t1");
+function draw1(){
+  var yr=val("yr"),ap=val("ap"),years=yr==="both"?["2013","2023"]:[yr];
+  var cw=c1.parentNode.clientWidth||720,W=Math.min(720,Math.max(300,cw)),H=W<520?300:340,L=44,R=W<520?46:64,T=14,B=42,pw=W-L-R,ph=H-T-B,mx=0,series=[];
+  years.forEach(function(y){var pts=HR(y,ap).filter(function(r){return r[1]>=100}).map(function(r){var w=wil(r[1],r[2]);return{h:r[0],f:r[1],d:r[2],p:w[0],lo:w[1],hi:w[2],y:y}});series.push(pts);pts.forEach(function(q){mx=Math.max(mx,q.hi)})});
+  mx=Math.ceil(mx*20)/20;
+  var X=function(h){return L+(h-5)/18*pw},Y=function(v){return T+ph-v/mx*ph};
+  c1.setAttribute('viewBox','0 0 '+W+' '+H);var s='<title>Share of flights 15 minutes or more late, by scheduled departure hour</title>';
+  for(var v=0;v<=mx+1e-9;v+=.1)s+='<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="fl">'+Math.round(v*100)+'%</text>';
+  (W<520?[6,12,18]:[6,9,12,15,18,21]).forEach(function(h){s+='<text x="'+X(h)+'" y="'+(H-T-14+16)+'" text-anchor="middle" class="fl">'+hl(h)+'</text>'});
+  series.forEach(function(pts,k){var cls=pts[0].y==="2013"?"s13":"s23",up="",lo="";
+    pts.forEach(function(q){up+=X(q.h)+","+Y(q.hi)+" ";lo=X(q.h)+","+Y(q.lo)+" "+lo});
+    s+='<polygon points="'+up+lo+'" class="band '+cls+'"/><polyline points="'+pts.map(function(q){return X(q.h)+","+Y(q.p)}).join(" ")+'" class="line '+cls+'"/>';
+    var e=pts[pts.length-1];s+='<text x="'+(X(23)+8)+'" y="'+(Y(e.p)+4)+'" class="fv '+cls+'t">'+e.y+'</text>';
+    pts.forEach(function(q){s+='<circle cx="'+X(q.h)+'" cy="'+Y(q.p)+'" r="4.5" tabindex="0" class="dot '+cls+'" data-y="'+q.y+'" data-h="'+q.h+'" role="img" aria-label="'+q.y+', '+hl(q.h)+': '+pc(q.p)+' late, 95% interval '+pc(q.lo)+' to '+pc(q.hi)+', '+q.f.toLocaleString("en-US")+' flights"/>'})});
+  c1.innerHTML=s;
+  var msg=series.map(function(pts){var w=pts.reduce(function(a,b){return b.p>a.p?b:a}),b=pts.reduce(function(a,c){return c.p<a.p?c:a});return pts[0].y+": best hour "+hl(b.h)+" ("+pc(b.p)+" late), worst "+hl(w.h)+" ("+pc(w.p)+")."}).join(" ");
+  r1.textContent=msg;r1.dataset.def=msg;
+  var th='<table><caption class="note cap">Flights and late flights by scheduled hour, with 95% intervals.</caption><thead><tr><th scope="col">Year</th><th scope="col">Hour</th><th scope="col" class="n">Flights</th><th scope="col" class="n">Late</th><th scope="col" class="n">Rate</th><th scope="col" class="n">95% interval</th></tr></thead><tbody>';
+  series.forEach(function(pts){pts.forEach(function(q){th+='<tr><td>'+q.y+'</td><td>'+hl(q.h)+'</td><td class="n">'+q.f.toLocaleString("en-US")+'</td><td class="n">'+q.d.toLocaleString("en-US")+'</td><td class="n">'+pc(q.p)+'</td><td class="n">'+pc(q.lo)+' to '+pc(q.hi)+'</td></tr>'})});
+  t1.innerHTML=th+'</tbody></table>';
+}
+function HR(y,ap){return D.hr[y][ap]}
+function show1(e){var t=e.target;if(!t.classList||!t.classList.contains("dot"))return;r1.textContent=t.getAttribute("aria-label")+"."}
+function hide1(){r1.textContent=r1.dataset.def}
+c1.addEventListener("mouseover",show1);c1.addEventListener("focusin",show1);c1.addEventListener("mouseout",hide1);c1.addEventListener("focusout",hide1);
+document.querySelectorAll('input[name="yr"],input[name="ap"]').forEach(function(e){e.addEventListener("change",draw1)});
+/* ---------- chart 2 ---------- */
+var c2=document.getElementById("c2"),r2=document.getElementById("r2");
+function draw2(){
+  var cw2=c2.parentNode.clientWidth||440,k=val("cal"),P=D.cal[k],W=Math.min(440,Math.max(300,cw2)),H=W,L=48,R=14,T=14,B=44,pw=W-L-R,ph=H-T-B,M=60;
+  var X=function(v){return L+v/M*pw},Y=function(v){return T+ph-v/M*ph};
+  c2.setAttribute('viewBox','0 0 '+W+' '+H);var s='<title>Predicted against actual late rate, by risk group</title>';
+  for(var v=0;v<=M;v+=10)s+='<line x1="'+L+'" x2="'+(L+pw)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="fl">'+v+'%</text><text x="'+X(v)+'" y="'+(T+ph+18)+'" text-anchor="middle" class="fl">'+v+'%</text>';
+  s+='<text x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle" class="fl">Predicted late rate</text>';
+  s+='<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(M)+'" y2="'+Y(M)+'" class="diag"/>';
+  var sp=0,sa=0;
+  P.forEach(function(q,i){sp+=q[0];sa+=q[1];s+='<line x1="'+X(q[0])+'" x2="'+X(q[0])+'" y1="'+Y(q[0])+'" y2="'+Y(q[1])+'" class="gap"/><circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="5.5" tabindex="0" class="dot s23" data-i="'+i+'" role="img" aria-label="Risk group '+(i+1)+' of 10'+(i===9?' (highest risk)':i===0?' (lowest risk)':'')+': predicted '+q[0].toFixed(1)+'%, actual '+q[1].toFixed(1)+'%, '+q[2].toLocaleString("en-US")+' flights"/>'});
+  c2.innerHTML=s;
+  var m="Average of the ten groups: predicted "+(sp/10).toFixed(1)+"%, actual "+(sa/10).toFixed(1)+"%. Points on the diagonal line would be perfectly calibrated. Actual rate is shown on the vertical axis.";
+  r2.textContent=m;r2.dataset.def=m;
+}
+function show2(e){var t=e.target;if(t.classList&&t.classList.contains("dot"))r2.textContent=t.getAttribute("aria-label")+"."}
+function hide2(){r2.textContent=r2.dataset.def}
+c2.addEventListener("mouseover",show2);c2.addEventListener("focusin",show2);c2.addEventListener("mouseout",hide2);c2.addEventListener("focusout",hide2);
+document.querySelectorAll('input[name="cal"]').forEach(function(e){e.addEventListener("change",draw2)});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){draw1();draw2()},120)});
+draw1();draw2();
+})();
+</script>
+</body>
+</html>

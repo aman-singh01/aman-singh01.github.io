@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman Singh Rajpoot: data and full-stack engineer</title>
 <meta name="description" content="Aman Singh Rajpoot builds and tests data and AI systems. Five projects, each with its numbers drawn to scale and its limits stated.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-E1RNiKWXeI3MeVY1i0ouvQ53yygMJurT2vBQA2BEv8g='; script-src 'sha256-nF+w2MmwpyqjvGw0VVjwvC/ABh9egQW+Ke+ONBncVTE='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-14Cev8orBfXzAPQ4QvQ4Mp8ARj+nitZChUKOTuy6xVI='; script-src 'sha256-nF+w2MmwpyqjvGw0VVjwvC/ABh9egQW+Ke+ONBncVTE='; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: data and full-stack engineer"><meta property="og:description" content="Aman Singh Rajpoot builds and tests data and AI systems. Five projects, each with its numbers drawn to scale and its limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="A field of teal dots with some raspberry ones, beside the words: I check whether the numbers can be trusted."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
 <style>
 :root{--bg:#f1f3ee;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color-scheme:light dark}
@@ -52,6 +52,29 @@ th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(
 th{font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:1.2rem}
 .wide{max-width:46rem}
+fieldset.ctrl{border:0;margin:0 1.6rem 1rem 0;padding:0;display:inline-block;vertical-align:top}
+fieldset.ctrl legend{font-weight:700;padding:0;margin-bottom:.35rem;font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
+.ctrl label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-right:1rem;cursor:pointer}
+.ctrl input{width:1.1rem;height:1.1rem;accent-color:var(--agree)}
+.chart{margin:.6rem 0 0;max-width:46rem}
+.chart svg{width:100%;height:auto;display:block}
+.chart .read{margin:.6rem 0 0;font-size:.97rem;min-height:3.2em}
+.gl{stroke:var(--rule);stroke-width:1}
+.band{stroke:none;opacity:.18}
+.line{fill:none;stroke-width:2.4}
+.s13{fill:var(--mute);stroke:var(--mute)}.s23{fill:var(--agree);stroke:var(--agree)}
+.band.s13,.band.s23{stroke:none}
+.line.s13,.line.s23{fill:none}
+.chart{margin-bottom:1.5rem}
+.dot{stroke:var(--bg);stroke-width:1.5}
+.dot:hover,.dot:focus{stroke:var(--ink);stroke-width:2.5;outline:none}
+.s13t{fill:var(--mute);stroke:none}.s23t{fill:var(--agree);stroke:none}
+.diag{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.gap{stroke:var(--flip);stroke-width:2;opacity:.6}
+details.tab{margin:1rem 0 0;max-width:46rem}
+details.tab summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details.tab table{margin-top:.2rem}
+
 .foot{padding:3rem 0}
 caption.cap{text-align:left;caption-side:bottom}
 .wide svg{max-width:100%}
@@ -146,7 +169,7 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 </ul>
 <p class="stack">Built with SQL on DuckDB, Python, scikit-learn, Power BI and GitHub Actions.</p>
 <p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/tests/test_readme_numbers.py">test that checks every README number</a>, <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/results_compare_years.txt">2013 against 2023 results</a>, <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/results_model.txt">model results</a>, <a href="https://github.com/aman-singh01/nyc-flight-delays-sql/blob/main/.github/workflows/ci.yml">CI</a>.</p>
-<p class="links"><a href="https://aman-singh01.github.io/nyc-flight-delays-sql/">Live dashboard</a><a href="https://github.com/aman-singh01/nyc-flight-delays-sql">Code</a></p>
+<p class="links"><a href="flights.html">Case study</a><a href="https://aman-singh01.github.io/nyc-flight-delays-sql/">Live dashboard</a><a href="https://github.com/aman-singh01/nyc-flight-delays-sql">Code</a></p>
 </div>
 <figure class="fig"><svg viewBox="0 0 360 192" role="img" aria-label="Share of flights 15 minutes or more late in 2013: before 8 am 11.9 percent, from 8 am on 26.7 percent. After the same aircraft's previous leg arrived late, 62.8 percent; after an on-time arrival, 22.9 percent."><text x="8" y="20" class="fl">Late before 8 am</text><rect x="0" y="26" width="35.7" height="14" rx="2" class="agree"/><text x="43.7" y="38" class="fv">11.9%</text><text x="8" y="66" class="fl">Late from 8 am on</text><rect x="0" y="72" width="80.1" height="14" rx="2" class="flip"/><text x="88.1" y="84" class="fv">26.7%</text><text x="8" y="112" class="fl">Next departure after a late arrival</text><rect x="0" y="118" width="188.4" height="14" rx="2" class="flip"/><text x="196.4" y="130" class="fv">62.8%</text><text x="8" y="158" class="fl">Next departure after an on-time arrival</text><rect x="0" y="164" width="68.7" height="14" rx="2" class="agree"/><text x="76.7" y="176" class="fv">22.9%</text><line x1="0" y1="8" x2="0" y2="178" class="axis"/></svg><figcaption>Share of 2013 flights 15 minutes or more late. Bars start at zero.</figcaption></figure>
 </article>
@@ -203,6 +226,7 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 <section id="writing" aria-labelledby="h-writing">
 <h2 class="d" id="h-writing">Writing</h2>
 <article class="post"><h3 class="d"><a href="order-matters.html">About one GPT-4 verdict in six depends on answer order</a></h3><p>What 380 flips out of 2,400 means for anyone who uses a language model as a judge.</p></article>
+<article class="post"><h3 class="d"><a href="flights.html">NYC flight delays: when delays happen, and how far a model can be trusted</a></h3><p>Interactive charts with 95% intervals, and how a delay-risk model aged over ten years.</p></article>
 <article class="post"><h3 class="d"><a href="khoj.html">Khoj: measuring whether a missing-persons search finds people</a></h3><p>A case study. The ranking was fine; the database step before it dropped the right person once the board grew.</p></article>
 </section>
 

@@ -1,0 +1,27 @@
+# Portfolio
+
+Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of Aman Singh Rajpoot, a data analyst and full-stack engineer who tests whether LLM judges and datasets can be trusted.
+
+## Pages
+
+| Page | What it is |
+| --- | --- |
+| [Home](https://aman-singh01.github.io/) | The projects, each with what it found and what it does not show. |
+| [Khoj](https://aman-singh01.github.io/khoj.html) | Case study of a missing-persons finder for the 2026 Nepal floods: how name matching was measured on made-up names, and what changed. |
+| [Order matters](https://aman-singh01.github.io/order-matters.html) | Writing on how often an LLM judge changes its verdict when only the answer order changes, on two datasets. |
+| [NYC flight delays](https://aman-singh01.github.io/flights.html) | An interactive version of the 2013 versus 2023 delay analysis, with the model's calibration. |
+
+## Where the numbers come from
+
+Every figure on the site comes from a result file or a test run in the project repositories, not from this one:
+
+- [judgemeter](https://github.com/aman-singh01/judgemeter): the MT-Bench and LLMBar studies
+- [nyc-flight-delays-sql](https://github.com/aman-singh01/nyc-flight-delays-sql): the flight-delay analysis and model
+- [khoj-nepal-floods](https://github.com/aman-singh01/khoj-nepal-floods): the name-matching evaluation and the test counts
+- [india-flight-status](https://github.com/aman-singh01/india-flight-status) and [spreadsheet-quality-checker](https://github.com/aman-singh01/spreadsheet-quality-checker)
+
+Each page states its limits next to the result, for example that Khoj was evaluated on made-up names and that the Nepali and Hindi text is AI-assisted.
+
+## How it is built
+
+The site is plain HTML with its own CSS and a little JavaScript, served by GitHub Pages. The HTML files in this repository are generated output, so edits to them are overwritten. Pages are checked with axe-core at 375 px and 1280 px wide, in light and dark themes, before they are published.

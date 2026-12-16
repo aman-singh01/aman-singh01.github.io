@@ -132,8 +132,8 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 <li>State the tie policy. Dropping ties moved kappa from 0.48 to 0.71 for GPT-4 and from 0.47 to 0.65 for experts, so the policy shifts a win rate more than the choice of judge does.</li>
 </ul>
 <h2 class="d">What this does not show</h2>
-<p>It is one dataset, one judge and one point in time. A different judge, task or prompt could behave differently, and I have not yet repeated the study on a second dataset. It shows that the check is worth running on your own judge, not that every judge flips one time in six.</p>
-<p>The study script and results are in the <a href="https://github.com/aman-singh01/judgemeter/blob/main/examples/mt_bench/README.md">judgemeter repository</a>, and the library is on <a href="https://pypi.org/project/judgemeter">PyPI</a>. The data is the MT-Bench human judgments dataset (CC BY 4.0).</p>
+<p>The main study is one dataset, one judge and one point in time. I repeated the order check on a second dataset, LLMBar, which has 419 comparisons with one objectively correct answer: GPT-4 with a plain prompt changed its verdict in 7.2% of them and PaLM 2 in 28.4%. So the rate depends on the judge, the prompt and the data. That second dataset has no human-against-human comparison, so it does not repeat the agreement result. It shows that the check is worth running on your own judge, not that every judge flips one time in six.</p>
+<p>The study scripts and results are in the <a href="https://github.com/aman-singh01/judgemeter/blob/main/examples/mt_bench/README.md">judgemeter repository</a> (the <a href="https://github.com/aman-singh01/judgemeter/blob/main/examples/llmbar/README.md">LLMBar one</a> is next to it), and the library is on <a href="https://pypi.org/project/judgemeter">PyPI</a>. The data is the MT-Bench human judgments dataset (CC BY 4.0).</p>
 </div>
 <p class="foot"><a class="back d" href="./#work">Back to the portfolio</a></p>
 </main>

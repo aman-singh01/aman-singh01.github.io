@@ -198,9 +198,10 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 <p class="tag">A live board of domestic flights over India, from public ADS-B data.</p>
 <ul>
 <li>Merges three ADS-B sources with Delhi's airport schedule into a board of roughly 400 to 560 flights, and keeps position history in SQLite for playback.</li>
+<li>Load-testing the API showed most of each request went to one nearest-airport lookup. Caching it raised flight-list throughput from about 106 to about 1,285 requests a second at 10 connections.</li>
 <li>I replayed 16 hours of recorded tracks through the takeoff and landing detector before shipping it. That caught two bugs my synthetic tests had missed.</li>
 </ul>
-<p class="limit">Limits: this tests plausibility, not ground truth, because no authoritative movement list exists to compare against.</p>
+<p class="limit">Limits: this tests plausibility, not ground truth, because no authoritative movement list exists to compare against. The load test ran on a laptop against the synthetic demo feed, not the live site.</p>
 <p class="stack">Built with Python, FastAPI, WebSockets, SQLite and MapLibre.</p>
 <p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/india-flight-status/blob/main/docs/DECISIONS.md">design decisions and the replay</a>, <a href="https://github.com/aman-singh01/india-flight-status/blob/main/backend/tests/test_movements.py">detector tests</a>.</p>
 <p class="links"><a href="https://india-flight-status.onrender.com">Live site</a><a href="https://github.com/aman-singh01/india-flight-status">Code</a></p>

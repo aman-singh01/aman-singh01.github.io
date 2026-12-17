@@ -182,7 +182,7 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 <ul>
 <li>A Next.js, Drizzle and PostgreSQL app with fuzzy search for transliteration variants, record sync with partner registries over PFIF, and a Nepali and English interface.</li>
 <li>On synthetic names, fixing the candidate-selection step raised top-10 recall of misspelt names from 69.5% to 81.7% at 5,000 records. A written case study covers what was and was not measured.</li>
-<li>174 unit tests and 40 browser tests run in CI, with a per-request Content-Security-Policy and automated accessibility checks.</li>
+<li>207 unit tests and 40 browser tests run in CI, with a per-request Content-Security-Policy and automated accessibility checks.</li>
 </ul>
 <p class="limit">Limits: the Nepali text is AI-assisted, and the evaluation uses made-up names, not real people.</p>
 <p class="stack">Built with Next.js, TypeScript, PostgreSQL, Playwright and Vitest.</p>
@@ -199,10 +199,11 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 <ul>
 <li>Merges three ADS-B sources with Delhi's airport schedule into a board of roughly 400 to 560 flights, and keeps position history in SQLite for playback.</li>
 <li>Load-testing the API showed most of each request went to one nearest-airport lookup. Caching it raised flight-list throughput from about 106 to about 1,285 requests a second at 10 connections.</li>
+<li>A second load test at full size (650 synthetic aircraft, one worker) showed every request rebuilt and re-validated the whole list. Serving a cached, pre-serialized response took flight-list throughput from 59 to 609 requests a second, with identical output. An optional Redis layer shares that cache and a per-client rate limit across instances.</li>
 <li>I replayed 16 hours of recorded tracks through the takeoff and landing detector before shipping it. That caught two bugs my synthetic tests had missed.</li>
 </ul>
-<p class="limit">Limits: this tests plausibility, not ground truth, because no authoritative movement list exists to compare against. The load test ran on a laptop against the synthetic demo feed, not the live site.</p>
-<p class="stack">Built with Python, FastAPI, WebSockets, SQLite and MapLibre.</p>
+<p class="limit">Limits: this tests plausibility, not ground truth, because no authoritative movement list exists to compare against. The load tests ran on a laptop against synthetic feeds, not the live site. The Redis layer is tested, including against a real Redis in CI, but not benchmarked.</p>
+<p class="stack">Built with Python, FastAPI, WebSockets, SQLite, optional Redis and MapLibre.</p>
 <p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/india-flight-status/blob/main/docs/DECISIONS.md">design decisions and the replay</a>, <a href="https://github.com/aman-singh01/india-flight-status/blob/main/backend/tests/test_movements.py">detector tests</a>.</p>
 <p class="links"><a href="https://india-flight-status.onrender.com">Live site</a><a href="https://github.com/aman-singh01/india-flight-status">Code</a></p>
 </div>

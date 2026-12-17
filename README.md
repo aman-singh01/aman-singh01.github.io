@@ -9,6 +9,7 @@ Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of
 | [Home](https://aman-singh01.github.io/) | The projects, each with what it found and what it does not show. |
 | [Khoj](https://aman-singh01.github.io/khoj.html) | Case study of a missing-persons finder for the 2026 Nepal floods: how name matching was measured on made-up names, and what changed. |
 | [Order matters](https://aman-singh01.github.io/order-matters.html) | Writing on how often an LLM judge changes its verdict when only the answer order changes, on two datasets. |
+| [API speed](https://aman-singh01.github.io/api-speed.html) | Writing on measuring and speeding up the flight tracker's API, with the numbers, the costs and what was not measured. |
 | [NYC flight delays](https://aman-singh01.github.io/flights.html) | An interactive version of the 2013 versus 2023 delay analysis, with the model's calibration. |
 
 ## Where the numbers come from

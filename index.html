@@ -197,7 +197,7 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 <h3 class="d">India Flight Status</h3>
 <p class="tag">A live board of domestic flights over India, from public ADS-B data.</p>
 <ul>
-<li>Merges three ADS-B sources with Delhi's airport schedule into a board of roughly 400 to 560 flights, and keeps position history in SQLite for playback.</li>
+<li>Merges up to three ADS-B sources (two on the live site, where OpenSky is unreachable) with Delhi's airport schedule into a board of roughly 400 to 560 flights, and keeps position history in SQLite for playback.</li>
 <li>Load-testing the API showed most of each request went to one nearest-airport lookup. Caching it raised flight-list throughput from about 106 to about 1,285 requests a second at 10 connections.</li>
 <li>A second load test at full size (650 synthetic aircraft, one worker) showed every request rebuilt and re-validated the whole list. Serving a cached, pre-serialized response took flight-list throughput from 59 to 609 requests a second, with identical output. An optional Redis layer shares that cache and a per-client rate limit across instances.</li>
 <li>I replayed 16 hours of recorded tracks through the takeoff and landing detector before shipping it. That caught two bugs my synthetic tests had missed.</li>

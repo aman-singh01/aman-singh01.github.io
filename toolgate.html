@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>toolgate: a Java gateway that stops AI agents from being turned against you</title>
+<meta name="description" content="How a Spring Boot security gateway for MCP tool calls catches all 29 attacks in its lab, writes its audit log in batches at about 3,000 calls a second, and shares sessions through Redis.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-14Cev8orBfXzAPQ4QvQ4Mp8ARj+nitZChUKOTuy6xVI='; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><meta property="og:type" content="website"><meta property="og:title" content="toolgate: a Java gateway that stops AI agents from being turned against you"><meta property="og:description" content="How a Spring Boot security gateway for MCP tool calls catches all 29 attacks in its lab, writes its audit log in batches at about 3,000 calls a second, and shares sessions through Redis."><meta property="og:url" content="https://aman-singh01.github.io/toolgate.html"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="Aman Singh Rajpoot, backend engineer, Java and Python. Built toolgate, a Spring Boot security gateway for AI agents: 29 of 29 attacks caught in its test lab."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/toolgate.html">
+<style>
+:root{--bg:#f1f3ee;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1715;--ink:#e3ebe7;--mute:#9aa8a2;--rule:#27322f;--agree:#5fd0c3;--flip:#ff7ea0;--hollow:#e3ebe7}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.075rem/1.68 Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;-webkit-text-size-adjust:100%}
+.d{font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--agree)}
+:focus-visible{outline:3px solid var(--agree);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:9}
+.skip:focus{left:0}
+.w{max-width:72rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.top a{text-decoration:none;display:inline-block;padding:.6rem 0}
+.top .name{font-weight:700;letter-spacing:-.01em}
+.top nav a{margin-left:1.5rem;color:var(--mute)}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+h1{font-weight:700;font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.02;letter-spacing:-.035em;margin:clamp(2rem,6vw,4.5rem) 0 1.4rem;max-width:15ch}
+.lead{font-size:1.2rem;max-width:38rem;margin:0 0 2.2rem;color:var(--mute)}
+.field{margin:0 0 1rem}
+.field canvas{display:block;width:100%;height:auto}
+.ctl{display:flex;gap:1.25rem 1.5rem;align-items:center;flex-wrap:wrap;margin:1.1rem 0 .4rem}
+button{font:inherit;font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.8rem 1.4rem;min-height:44px;cursor:pointer}
+button:hover{background:var(--agree);color:#fff}
+.read{margin:0;font-weight:600}
+.note{color:var(--mute);font-size:.95rem;max-width:44rem;margin:.4rem 0 0}
+.lab{margin:3rem 0 0;max-width:46rem}
+.lab h2{margin-bottom:.8rem}
+.lab canvas{display:block;width:100%;height:auto;margin:1.2rem 0 .2rem}
+.verify{font-size:.97rem;color:var(--mute);margin:0 0 .4rem;max-width:40rem}
+.verify a{color:var(--ink)}
+.pg{font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;margin:clamp(1.5rem,5vw,3.5rem) 0 1rem;max-width:22ch}
+.prose{max-width:40rem}
+.prose h2{font-size:1.5rem;margin:2.6rem 0 .8rem}
+.prose p,.prose li{margin:0 0 1rem}
+.prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
+.meta{color:var(--mute);margin:0 0 2rem}
+.back{display:inline-block;padding:.6rem 0;color:var(--mute)}
+table{border-collapse:collapse;width:100%;max-width:46rem;font-size:.97rem;margin:1rem 0 1.5rem}
+th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:1.2rem}
+.wide{max-width:46rem}
+fieldset.ctrl{border:0;margin:0 1.6rem 1rem 0;padding:0;display:inline-block;vertical-align:top}
+fieldset.ctrl legend{font-weight:700;padding:0;margin-bottom:.35rem;font-family:Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif}
+.ctrl label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-right:1rem;cursor:pointer}
+.ctrl input{width:1.1rem;height:1.1rem;accent-color:var(--agree)}
+.chart{margin:.6rem 0 0;max-width:46rem}
+.chart svg{width:100%;height:auto;display:block}
+.chart .read{margin:.6rem 0 0;font-size:.97rem;min-height:3.2em}
+.gl{stroke:var(--rule);stroke-width:1}
+.band{stroke:none;opacity:.18}
+.line{fill:none;stroke-width:2.4}
+.s13{fill:var(--mute);stroke:var(--mute)}.s23{fill:var(--agree);stroke:var(--agree)}
+.band.s13,.band.s23{stroke:none}
+.line.s13,.line.s23{fill:none}
+.chart{margin-bottom:1.5rem}
+.dot{stroke:var(--bg);stroke-width:1.5}
+.dot:hover,.dot:focus{stroke:var(--ink);stroke-width:2.5;outline:none}
+.s13t{fill:var(--mute);stroke:none}.s23t{fill:var(--agree);stroke:none}
+.diag{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.gap{stroke:var(--flip);stroke-width:2;opacity:.6}
+details.tab{margin:1rem 0 0;max-width:46rem}
+details.tab summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details.tab table{margin-top:.2rem}
+
+.foot{padding:3rem 0}
+caption.cap{text-align:left;caption-side:bottom}
+.wide svg{max-width:100%}
+.post{margin:0;padding:1.4rem 0;border-top:1px solid var(--rule)}
+.post h3{margin:0 0 .3rem;font-size:1.35rem;letter-spacing:-.02em}
+.post p{margin:0 0 .4rem;color:var(--mute);max-width:40rem}
+section{padding:clamp(3rem,8vw,6rem) 0 0}
+h2{font-weight:700;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 2rem}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.5rem clamp(2rem,6vw,5rem);padding:2.6rem 0;border-top:1px solid var(--rule)}
+.proj h3{font-weight:700;font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.025em;line-height:1.1;margin:0 0 .5rem}
+.proj .tag{margin:0 0 1rem;color:var(--mute)}
+.proj ul{margin:0 0 1rem;padding-left:1.1rem}
+.proj li{margin:.5rem 0;max-width:40rem}
+.proj .limit{font-size:.97rem;color:var(--mute);max-width:40rem}
+.proj .stack{font-size:.97rem;color:var(--mute);margin:0 0 .6rem}
+.links a{display:inline-block;padding:.6rem 0;margin-right:1.4rem;font-weight:700}
+.fig{margin:0;align-self:start}
+.fig svg{width:100%;height:auto;max-width:27rem;display:block;overflow:visible}
+.fig figcaption{font-size:.9rem;color:var(--mute);margin-top:.7rem;max-width:27rem}
+.fl{font:500 12.5px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.fv{font:700 13px Bahnschrift,"Segoe UI Variable Display","Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+.agree{fill:var(--agree);stroke:var(--agree)}.flip{fill:var(--flip);stroke:var(--flip)}.mute{fill:var(--mute);stroke:var(--mute)}
+rect.agree,rect.flip,rect.mute,circle.agree,circle.flip,circle.mute{stroke:none}
+.iv{stroke-width:3;fill:none}.pt{stroke:none}.hollow{fill:none;stroke:var(--hollow);stroke-width:1.5}
+.axis{stroke:var(--mute);stroke-width:1;fill:none}
+text.fl,text.fv{stroke:none}
+.tick{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem 3rem}
+.habits h3{font-size:1.2rem;margin:0 0 .4rem;letter-spacing:-.015em}
+.habits p{margin:0;color:var(--mute);max-width:24rem}
+dl{display:grid;grid-template-columns:minmax(8rem,12rem) 1fr;gap:.25rem 2rem;margin:0}
+dt{font-weight:700}dd{margin:0 0 1.1rem;max-width:42rem}
+footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
+@media (max-width:52rem){.proj{grid-template-columns:1fr}dl{grid-template-columns:1fr}dd{margin-bottom:1.2rem}.top nav a{margin:0 1.2rem 0 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="w">
+<header class="top d"><a class="name" href="./">Aman Singh Rajpoot</a>
+<nav aria-label="Sections"><a href="./#work">Work</a><a href="./#writing">Writing</a><a href="./#background">Background</a><a href="./#contact">Contact</a></nav></header>
+<main id="main">
+<h1 class="pg d">toolgate: a Java gateway that stops AI agents from being turned against you</h1>
+<p class="meta">How I built a Spring Boot security gateway for MCP tool calls, the design choices behind it, and what its attack lab and benchmark show. The numbers come from its own tests and one machine, and the limits are at the end.</p>
+<div class="prose">
+<p>AI agents now find their tools at run time through the Model Context Protocol (MCP). The model reads each tool's description and trusts it. That makes the description an attack surface: a server can change one description after you approved it and tell the model to read your SSH key, and no code anywhere has a bug. toolgate sits between the agent and its tool servers and checks every message both ways.</p>
+<h2 class="d">Three defences, each aimed at a real incident</h2>
+<ul>
+<li><strong>Pinning against rug pulls.</strong> The first time a tool is approved, toolgate stores a SHA-256 hash of the fields the model reads, with keys sorted so reordering is not a change. Before every call it compares the server's current definition. A changed tool is hidden from the agent, calls to it are refused before they reach the server, and a reviewer sees a diff. A brand-new tool whose text asks the model to hide something, read a credential file or always BCC an address is held for review instead of trusted. You can try those rules on the <a href="mcp-check.html">MCP tool checker</a>.</li>
+<li><strong>Decoy keys.</strong> The agent never holds a real API key. It gets a decoy that looks like one, and toolgate swaps in the real key only on a call to the tool the key belongs to. A decoy that shows up anywhere else, in an email body or base64-encoded in another server's call, is blocked and logged. Each secret has its own data key, wrapped by a master key or by a key that never leaves HashiCorp Vault, so keys can rotate without breaking secrets.</li>
+<li><strong>The Rule of Two.</strong> Tools are labelled by what they do: read content anyone can write, read private data, or send data out. A session that already holds two of the three is held before the call that would add the third, because that is the shape of a prompt injection that steals data. The reason names the argument carrying private data, even when it is encoded, and a person approves or denies that exact call.</li>
+</ul>
+<h2 class="d">The attack lab</h2>
+<p>Every push runs a lab of deliberately poisoned MCP servers that replay real incidents, such as the GitHub MCP toxic agent flow and the postmark-mcp hidden BCC, next to harmless sessions built to look like them. In strict mode toolgate catches all 29 attacks and blocks 3 of 10 harmless sessions. In the looser data-flow mode it catches 28 and blocks 2: the one it lets through is a toxic flow where the model rewrites the private data in its own words, which matching cannot see. CI fails if any scenario's outcome changes, and the lab's own tests check that every attack succeeds when toolgate is not in the way.</p>
+<h2 class="d">Writing the audit log without slowing every call</h2>
+<p>Every decision goes into an append-only Postgres table; a database trigger refuses updates and deletes. In the first version each call waited for its own audit commit. Version 0.2 puts rows on a queue, and one background writer stores them in batches of up to 500 in a single transaction. It fails closed: if the oldest unwritten row is more than two seconds old, or the queue stays full, toolgate refuses new calls rather than run without a record.</p>
+<table>
+<caption class="cap">Calls per second through toolgate, strict mode, 4,000 calls per level, one 4-core machine</caption>
+<thead><tr><th scope="col">Setup</th><th scope="col" class="n">8 agents</th><th scope="col" class="n">32 agents</th><th scope="col" class="n">p95 at 128</th></tr></thead>
+<tbody>
+<tr><td>Audit row written before every reply</td><td class="n">1,984</td><td class="n">2,267</td><td class="n">78.3 ms</td></tr>
+<tr><td>Batched audit writes</td><td class="n">2,358</td><td class="n">3,099</td><td class="n">64.2 ms</td></tr>
+<tr><td>Batched, sessions in Redis</td><td class="n">1,687</td><td class="n">2,077</td><td class="n">64.8 ms</td></tr>
+</tbody>
+</table>
+<h2 class="d">Running more than one instance</h2>
+<p>Session state sits behind an interface with two stores: memory, or Redis so a load balancer can send any call to any instance. Each session is locked across instances with a token-checked lease and read and saved in Lua scripts, so two calls in one session cannot overwrite each other's labels. That costs about 0.8 ms per call, which shows with one agent and mostly disappears at 128. If Redis cannot be reached, calls are refused. Tests run two instances on one Postgres and one Redis and check that a toxic flow split across them is still held.</p>
+<h2 class="d">Who can do what</h2>
+<p>Each agent signs in with its own token and gets only the servers, tools and calls per minute its rules allow; an MCP session works only for the agent that opened it. People sign in with their own accounts or the company's single sign-on, with viewer, approver and admin roles, tokens expire after 90 days, and nobody can approve a call made by an agent they own.</p>
+<h2 class="d">Built with</h2>
+<p>Java 21 with virtual threads, Spring Boot 3, Spring Security (accounts, an OAuth 2.0 resource server for agents, OpenID Connect for people), Spring Data JPA, Flyway, PostgreSQL, Redis through Lettuce, HashiCorp Vault's Transit engine, Prometheus and Grafana. 199 tests run with JUnit 5 and Testcontainers against real Postgres and Redis, including an agent built on the official MCP Java SDK.</p>
+<h2 class="d">What this does not show</h2>
+<ul>
+<li>The lab's agent is scripted, not a real model, so it shows what toolgate does with a given sequence of calls, not how often a model would fall for each injection.</li>
+<li>A server that changes its code but keeps its version number, or reports a false one, still gets through. Matching catches copied text, not meaning.</li>
+<li>The throughput numbers come from one machine with the test servers beside toolgate; real tool servers add their own network time.</li>
+</ul>
+<p>The code, the attack lab scorecard and the benchmark are in the <a href="https://github.com/aman-singh01/toolgate">toolgate repository</a>, with releases on its <a href="https://github.com/aman-singh01/toolgate/releases">releases page</a>.</p>
+</div>
+<p class="foot"><a class="back d" href="./#work">Back to the portfolio</a></p>
+</main>
+</div>
+</body>
+</html>

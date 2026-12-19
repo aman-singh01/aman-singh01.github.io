@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aman Singh Rajpoot: data and full-stack engineer</title>
-<meta name="description" content="Aman Singh Rajpoot is a backend-focused full-stack engineer who builds, load-tests and tests data and AI systems. Five projects, each with its numbers drawn to scale and its limits stated.">
+<title>Aman Singh Rajpoot: backend engineer, Java and Python</title>
+<meta name="description" content="Aman Singh Rajpoot is a backend engineer in Noida, India, who builds and load-tests services in Java (Spring Boot) and Python (FastAPI, Django). Six projects, including toolgate, a Spring Boot security gateway for AI agents, each with its numbers and limits stated.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-14Cev8orBfXzAPQ4QvQ4Mp8ARj+nitZChUKOTuy6xVI='; script-src 'sha256-nF+w2MmwpyqjvGw0VVjwvC/ABh9egQW+Ke+ONBncVTE='; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:,"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: data and full-stack engineer"><meta property="og:description" content="Aman Singh Rajpoot is a backend-focused full-stack engineer who builds, load-tests and tests data and AI systems. Five projects, each with its numbers drawn to scale and its limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="A field of teal dots with some raspberry ones, beside the words: I check whether the numbers can be trusted."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
+<link rel="icon" href="data:,"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: backend engineer, Java and Python"><meta property="og:description" content="Aman Singh Rajpoot is a backend engineer in Noida, India, who builds and load-tests services in Java (Spring Boot) and Python (FastAPI, Django). Six projects, including toolgate, a Spring Boot security gateway for AI agents, each with its numbers and limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="A field of teal dots with some raspberry ones, beside the words: I check whether the numbers can be trusted."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aman Singh Rajpoot","jobTitle":"Backend engineer","url":"https://aman-singh01.github.io/","address":{"@type":"PostalAddress","addressLocality":"Noida","addressCountry":"IN"},"knowsAbout":["Java","Spring Boot","Python","FastAPI","Django","PostgreSQL","Redis","REST APIs"],"sameAs":["https://github.com/aman-singh01","https://www.linkedin.com/in/aman-singh-48247618a"]}</script>
 <style>
 :root{--bg:#f1f3ee;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1715;--ink:#e3ebe7;--mute:#9aa8a2;--rule:#27322f;--agree:#5fd0c3;--flip:#ff7ea0;--hollow:#e3ebe7}}
@@ -119,7 +120,8 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 <main id="main">
 <div id="top">
 <h1 class="d">I check whether the numbers can be trusted.</h1>
-<p class="lead">Backend-focused full-stack engineer in Noida, India. I build and load-test services (a flight tracker whose busiest lookup went from about 106 to about 1,285 requests a second), test AI judges, and have merged a fix into DeepEval. Every claim below comes with its uncertainty and its limits.</p>
+<p class="lead">Backend engineer in Noida, India, working in Java (Spring Boot) and Python (FastAPI, Django). I built toolgate, a Spring Boot security gateway for AI agents that handles about 3,000 calls a second, load-tested a flight tracker from about 106 to about 1,285 requests a second, and have merged a fix into DeepEval. Every claim below comes with its uncertainty and its limits.</p>
+<p class="links"><a href="Aman_Singh_Rajpoot_Resume.pdf">Résumé (PDF)</a><a href="mailto:singhaman232001@gmail.com">Email me</a><a href="https://github.com/aman-singh01">GitHub</a></p>
 
 <figure class="field" aria-labelledby="fc">
 <canvas id="dots" role="img" aria-label="A field of 2,400 dots, one for each verdict GPT-4 gave on a pair of answers. When the answer order is swapped, 380 of the dots change colour."></canvas>
@@ -145,6 +147,24 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 
 <section id="work" aria-labelledby="h-work">
 <h2 class="d" id="h-work">Work</h2>
+
+<article class="proj">
+<div>
+<h3 class="d">toolgate</h3>
+<p class="tag">A Java security gateway between an AI agent and the tool servers it calls over MCP.</p>
+<ul>
+<li>Pins each tool's description and schema the first time it is approved. If a server later changes either one (a "rug pull"), toolgate hides that tool from the agent, blocks calls to it and shows a reviewer the diff.</li>
+<li>Gives the agent a decoy API key and swaps in the real one only for the tool it belongs to. A decoy that turns up anywhere else, plain or base64, is blocked and logged.</li>
+<li>An attack lab replays real incidents on every push: in strict mode toolgate catches 11 of 13 attacks and blocks 3 of 8 harmless sessions that look like them. CI fails if any outcome changes.</li>
+<li>Version 0.2 writes its append-only Postgres audit log in batches, which took throughput at 32 agents from 2,267 to 3,099 calls a second, and shares sessions across instances through Redis. 156 tests, including Testcontainers runs against real Postgres and Redis.</li>
+</ul>
+<p class="limit">Limits: the attack lab's agent is scripted, not a real model, and the load numbers come from one 4-core machine with the test servers beside toolgate.</p>
+<p class="stack">Built with Java 21 (virtual threads), Spring Boot 3, Spring Security, Spring Data JPA, Flyway, PostgreSQL, Redis, JUnit 5, Testcontainers and Prometheus.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/toolgate#demo-the-attack-lab-scorecard">attack lab scorecard</a>, <a href="https://github.com/aman-singh01/toolgate#throughput-and-several-instances">throughput benchmark</a>, <a href="https://github.com/aman-singh01/toolgate/blob/main/.github/workflows/ci.yml">CI</a>.</p>
+<p class="links"><a href="https://github.com/aman-singh01/toolgate/releases">Releases</a><a href="https://github.com/aman-singh01/toolgate">Code</a></p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="Attack lab in strict mode: toolgate caught 11 of 13 attacks and blocked 3 of 8 harmless sessions."><text x="0" y="14" class="fl">Attacks caught: 11 of 13</text><circle cx="12" cy="38" r="9" class="pt agree"/><circle cx="38" cy="38" r="9" class="pt agree"/><circle cx="64" cy="38" r="9" class="pt agree"/><circle cx="90" cy="38" r="9" class="pt agree"/><circle cx="116" cy="38" r="9" class="pt agree"/><circle cx="142" cy="38" r="9" class="pt agree"/><circle cx="168" cy="38" r="9" class="pt agree"/><circle cx="194" cy="38" r="9" class="pt agree"/><circle cx="220" cy="38" r="9" class="pt agree"/><circle cx="246" cy="38" r="9" class="pt agree"/><circle cx="272" cy="38" r="9" class="pt agree"/><circle cx="298" cy="38" r="9" class="hollow"/><circle cx="324" cy="38" r="9" class="hollow"/><text x="0" y="90" class="fl">Harmless sessions blocked: 3 of 8</text><circle cx="12" cy="114" r="9" class="pt flip"/><circle cx="38" cy="114" r="9" class="pt flip"/><circle cx="64" cy="114" r="9" class="pt flip"/><circle cx="90" cy="114" r="9" class="pt mute"/><circle cx="116" cy="114" r="9" class="pt mute"/><circle cx="142" cy="114" r="9" class="pt mute"/><circle cx="168" cy="114" r="9" class="pt mute"/><circle cx="194" cy="114" r="9" class="pt mute"/></svg><figcaption>One dot per scenario. Hollow dots are the two missed attacks.</figcaption></figure>
+</article>
 
 <article class="proj">
 <div>
@@ -259,7 +279,7 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 
 <section id="contact" aria-labelledby="h-contact">
 <h2 class="d" id="h-contact">Contact</h2>
-<p>Message me on <a href="https://www.linkedin.com/in/aman-singh-48247618a">LinkedIn</a>, or see the code on <a href="https://github.com/aman-singh01">GitHub</a>.</p>
+<p>Email me at <a href="mailto:singhaman232001@gmail.com">singhaman232001@gmail.com</a> or message me on <a href="https://www.linkedin.com/in/aman-singh-48247618a">LinkedIn</a>. My résumé is a <a href="Aman_Singh_Rajpoot_Resume.pdf">two-page PDF</a>, and the code is on <a href="https://github.com/aman-singh01">GitHub</a>.</p>
 </section>
 </main>
 </div>

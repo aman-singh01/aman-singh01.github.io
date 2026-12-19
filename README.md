@@ -1,12 +1,12 @@
 # Portfolio
 
-Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of Aman Singh Rajpoot, a data analyst and full-stack engineer who tests whether LLM judges and datasets can be trusted.
+Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of Aman Singh Rajpoot, a backend engineer (Java, Python) who builds, load-tests and measures services and AI tooling.
 
 ## Pages
 
 | Page | What it is |
 | --- | --- |
-| [Home](https://aman-singh01.github.io/) | The projects, each with what it found and what it does not show. |
+| [Home](https://aman-singh01.github.io/) | The projects, each with what it found and what it does not show, plus a résumé download. |
 | [Khoj](https://aman-singh01.github.io/khoj.html) | Case study of a missing-persons finder for the 2026 Nepal floods: how name matching was measured on made-up names, and what changed. |
 | [Order matters](https://aman-singh01.github.io/order-matters.html) | Writing on how often an LLM judge changes its verdict when only the answer order changes, on two datasets. |
 | [API speed](https://aman-singh01.github.io/api-speed.html) | Writing on measuring and speeding up the flight tracker's API, with the numbers, the costs and what was not measured. |
@@ -16,6 +16,7 @@ Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of
 
 Every figure on the site comes from a result file or a test run in the project repositories, not from this one:
 
+- [toolgate](https://github.com/aman-singh01/toolgate): the attack lab scorecard and throughput benchmark
 - [judgemeter](https://github.com/aman-singh01/judgemeter): the MT-Bench and LLMBar studies
 - [nyc-flight-delays-sql](https://github.com/aman-singh01/nyc-flight-delays-sql): the flight-delay analysis and model
 - [khoj-nepal-floods](https://github.com/aman-singh01/khoj-nepal-floods): the name-matching evaluation and the test counts

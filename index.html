@@ -145,7 +145,7 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 <li>Gives the agent a decoy API key and swaps in the real one only for the tool it belongs to. A decoy that turns up anywhere else, plain or base64, is blocked and logged. Keys are wrapped per secret and can rotate through HashiCorp Vault.</li>
 <li>Each agent signs in with its own token and gets only the servers, tools and call rate its rules allow; people sign in through single sign-on, and nobody approves a call from their own agent.</li>
 <li>An attack lab replays real incidents on every push: in strict mode toolgate catches all 29 attacks and blocks 3 of 10 harmless sessions that look like them. CI fails if any outcome changes.</li>
-<li>Writes its append-only Postgres audit log in batches, which took throughput at 32 agents from 2,267 to 3,099 calls a second, and shares sessions across instances through Redis. 199 tests, including Testcontainers runs against real Postgres and Redis.</li>
+<li>Writes its append-only Postgres audit log in batches, which took throughput at 32 agents from 2,267 to 3,099 calls a second, and shares sessions across instances through Redis. 258 tests, including Testcontainers runs against real Postgres and Redis.</li>
 </ul>
 <p class="limit">Limits: the attack lab's agent is scripted, not a real model; a server that keeps its version number while changing its code can still get through; and the load numbers come from one 4-core machine with the test servers beside toolgate.</p>
 <p class="stack">Built with Java 21 (virtual threads), Spring Boot 3, Spring Security (OAuth 2.0 and single sign-on), Spring Data JPA, Flyway, PostgreSQL, Redis, HashiCorp Vault, JUnit 5, Testcontainers and Prometheus.</p>

@@ -1,12 +1,12 @@
 # Portfolio
 
-Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of Aman Singh Rajpoot, a backend engineer (Java, Python) who builds, load-tests and measures services and AI tooling.
+Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of Aman Singh Rajpoot, who analyses data and builds backend services (Python, SQL, Java) and states the uncertainty and limits of every result.
 
 ## Pages
 
 | Page | What it is |
 | --- | --- |
-| [Home](https://aman-singh01.github.io/) | The projects, each with what it found and what it does not show, plus a résumé download. |
+| [Home](https://aman-singh01.github.io/) | The projects, each with what it found and what it does not show, plus backend, data analyst and data scientist résumé downloads. |
 | [toolgate](https://aman-singh01.github.io/toolgate.html) | Case study of the Java security gateway for MCP tool calls: its defences, attack lab, batched audit writes and Redis sessions. |
 | [MCP tool check](https://aman-singh01.github.io/mcp-check.html) | A free in-browser checker for MCP tool definitions, using the same rules toolgate uses to hold a poisoned tool for review. |
 | [Khoj](https://aman-singh01.github.io/khoj.html) | Case study of a missing-persons finder for the 2026 Nepal floods: how name matching was measured on made-up names, and what changed. |

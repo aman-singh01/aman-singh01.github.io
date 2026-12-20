@@ -22,6 +22,7 @@ Every figure on the site comes from a result file or a test run in the project r
 - [judgemeter](https://github.com/aman-singh01/judgemeter): the MT-Bench and LLMBar studies
 - [nyc-flight-delays-sql](https://github.com/aman-singh01/nyc-flight-delays-sql): the flight-delay analysis and model
 - [khoj-nepal-floods](https://github.com/aman-singh01/khoj-nepal-floods): the name-matching evaluation and the test counts
+- [exploited-or-not](https://github.com/aman-singh01/exploited-or-not): the CVSS and EPSS study, with its results file and analysis plan
 - [india-flight-status](https://github.com/aman-singh01/india-flight-status) and [spreadsheet-quality-checker](https://github.com/aman-singh01/spreadsheet-quality-checker)
 
 Each page states its limits next to the result, for example that Khoj was evaluated on made-up names and that the Nepali and Hindi text is AI-assisted.

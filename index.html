@@ -131,6 +131,7 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 <section id="open-source" aria-labelledby="h-oss">
 <h2 class="d" id="h-oss">Open source</h2>
 <article class="post"><h3 class="d"><a href="https://github.com/confident-ai/deepeval/pull/3804">DeepEval: pull request 3804, merged</a></h3><p>Fixed a TypeError so the Faithfulness, Contextual Relevancy and Turn Faithfulness metrics accept RetrievedContextData, and their judges receive the retrieval context.</p></article>
+<article class="post"><h3 class="d"><a href="https://github.com/comet-ml/opik/pull/9841">Opik: pull request 9841, merged</a></h3><p>Added an opt-in anonymize_dict_keys setting to the SDK's rules-based anonymizers. Before, only values were redacted, so personal data used as a dictionary key reached Opik as it was. Keys that redact to the same text get a numeric suffix so no values are lost, and the setting is off by default so existing anonymizers behave as before.</p></article>
 </section>
 
 <section id="work" aria-labelledby="h-work">

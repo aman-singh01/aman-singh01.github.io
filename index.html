@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman Singh Rajpoot: data analysis and backend engineering, Python, SQL and Java</title>
-<meta name="description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Nine projects, including a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-JzyiSkgTOm2H1C0/BrDSIfXbTcH51yHI+W+LsWE8Zmo='; script-src 'sha256-JaDwpK/wEoOX9X7H+y+enZiBSw6BafYFfbC3EvxJyiI='; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315201e'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23ff7ea0'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: data analysis and backend engineering, Python, SQL and Java"><meta property="og:description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Nine projects, including a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="Aman Singh Rajpoot, data analysis and backend engineering, Python, SQL and Java. 380 of 2,400 GPT-4 verdicts flipped by answer order; top 5% by EPSS found 35% of later-exploited CVEs against 18% for CVSS; 29 of 29 attacks caught by toolgate in its test lab."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
+<meta name="description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Ten projects, including a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-JzyiSkgTOm2H1C0/BrDSIfXbTcH51yHI+W+LsWE8Zmo='; script-src 'sha256-JTGXxmTE8R+erdrf3ZSF+gm9ZUkWpgRScbl5s+QoBQU='; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315201e'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23ff7ea0'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: data analysis and backend engineering, Python, SQL and Java"><meta property="og:description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Ten projects, including a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="Aman Singh Rajpoot, data analysis and backend engineering, Python, SQL and Java. 380 of 2,400 GPT-4 verdicts flipped by answer order; top 5% by EPSS found 35% of later-exploited CVEs against 18% for CVSS; 29 of 29 attacks caught by toolgate in its test lab."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aman Singh Rajpoot","jobTitle":"Data analyst and backend engineer","url":"https://aman-singh01.github.io/","knowsAbout":["Python","SQL","Data analysis","Statistics","scikit-learn","Java","Spring Boot","FastAPI","Django","PostgreSQL","Redis","REST APIs","Excel","Power BI","Terraform"],"sameAs":["https://github.com/aman-singh01","https://www.linkedin.com/in/aman-singh-48247618a"]}</script>
 <style>
 :root{--bg:#f1f3ee;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color-scheme:light dark}
@@ -256,6 +256,30 @@ html,body{overflow-x:clip}#top{position:relative;isolation:isolate}
 </article>
 </div>
 
+<div data-g="air">
+<article class="proj" data-p="air">
+<div>
+<h3 class="d">Delhi air restrictions</h3>
+<p class="tag">A test of whether Delhi's emergency pollution curbs reduced PM2.5.</p>
+<ul>
+<li>A weather model, tested on winters it had not seen (R² 0.52), showed pollution 47% above expected while the stricter curbs applied. That is because they are ordered during spikes, not proof they raise pollution.</li>
+<li>Compared with five cities the curbs do not cover, Delhi changed by about the same amount over the next five days. The data cannot show an effect.</li>
+</ul>
+<p class="limit">Limits: not a controlled experiment; one Delhi station; Delhi and the other cities move together only loosely, so that comparison is weak evidence.</p>
+<details><summary class="d">More detail and sources</summary>
+<ul>
+<li>The analysis plan is dated, and tests added after seeing a result are labelled. A placebo test repeats the calculation on dates without restrictions.</li>
+<li>The trained model also runs in your browser, so you can change the weather and see what it expects.</li>
+</ul>
+<p class="stack">Built with Python, pandas, scikit-learn, bootstrap intervals and JavaScript.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/delhi-air-restrictions/blob/main/PLAN.md">analysis plan and results</a>, <a href="https://github.com/aman-singh01/delhi-air-restrictions/tree/main/data">data</a>.</p>
+</details>
+<p class="links"><a href="https://aman-singh01.github.io/delhi-air-restrictions/">Interactive page</a><a href="https://github.com/aman-singh01/delhi-air-restrictions">Code</a></p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 165" role="img" aria-label="Five-day change in Delhi minus five cities after restrictions began: weather-adjusted 0%, from minus 12% to plus 13%; unadjusted minus 4%, from minus 15% to plus 8%. Both include zero."><text x="24" y="24" class="fl">Weather-adjusted: 0% (-12 to +13)</text><line x1="86.4" y1="46" x2="281.4" y2="46" class="iv agree"/><line x1="86.4" y1="40" x2="86.4" y2="52" class="iv agree"/><line x1="281.4" y1="40" x2="281.4" y2="52" class="iv agree"/><circle cx="180" cy="46" r="5.5" class="pt agree"/><text x="24" y="84" class="fl">Unadjusted: -4% (-15 to +8)</text><line x1="63" y1="106" x2="242.4" y2="106" class="iv mute"/><line x1="63" y1="100" x2="63" y2="112" class="iv mute"/><line x1="242.4" y1="100" x2="242.4" y2="112" class="iv mute"/><circle cx="148.8" cy="106" r="5.5" class="pt mute"/><line x1="24" y1="134" x2="336" y2="134" class="axis"/><line x1="24" y1="134" x2="24" y2="139" class="axis"/><text x="24" y="154" text-anchor="middle" class="fl">-20%</text><line x1="102" y1="134" x2="102" y2="139" class="axis"/><text x="102" y="154" text-anchor="middle" class="fl">-10%</text><line x1="180" y1="134" x2="180" y2="139" class="axis"/><text x="180" y="154" text-anchor="middle" class="fl">0</text><line x1="258" y1="134" x2="258" y2="139" class="axis"/><text x="258" y="154" text-anchor="middle" class="fl">+10%</text><line x1="336" y1="134" x2="336" y2="139" class="axis"/><text x="336" y="154" text-anchor="middle" class="fl">+20%</text></svg><figcaption>Delhi's five-day change minus the average of five other cities, with 95% intervals. 14 restriction starts. Drawn to scale.</figcaption></figure>
+</article>
+</div>
+
 <div data-g="cve">
 <article class="proj" data-p="cve">
 <div>
@@ -473,8 +497,8 @@ matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){h
 hdraw(false);
 
 /* role views */
-var views={all:["judge","gate","cve","flights","india","khoj"],analyst:["flights","cve","judge","india","khoj","gate"],
-  backend:["gate","india","khoj","judge","flights","cve"],scientist:["judge","cve","flights","gate","khoj","india"]};
+var views={all:["judge","gate","air","cve","flights","india","khoj"],analyst:["flights","air","cve","judge","india","khoj","gate"],
+  backend:["gate","india","khoj","judge","flights","cve","air"],scientist:["judge","air","cve","flights","gate","khoj","india"]};
 var cvs={analyst:"Aman_Singh_Rajpoot_DataAnalyst_CV.pdf",backend:"Aman_Singh_Rajpoot_Resume.pdf",scientist:"Aman_Singh_Rajpoot_DataScientist_CV.pdf"};
 var heroes={
   analyst:['Data analyst: <span class="hl">SQL, Python and Power&nbsp;BI.</span>',

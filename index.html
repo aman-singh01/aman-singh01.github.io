@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman Singh Rajpoot: data analysis and backend engineering, Python, SQL and Java</title>
 <meta name="description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Nine projects, including a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-wtMqYMXC1RMLvArIq2zgDFR7gUmxbkFPYvbBnHqopfU='; script-src 'sha256-tiZOWHM9d2PKgIZyoelt7Po+4VOLH8HSerBR5JV1Rsc='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-JzyiSkgTOm2H1C0/BrDSIfXbTcH51yHI+W+LsWE8Zmo='; script-src 'sha256-s6AJuO0TU6uf1chz/Kdu/rFkJPV5npcioTmFem9wyQA='; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315201e'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23ff7ea0'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: data analysis and backend engineering, Python, SQL and Java"><meta property="og:description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Nine projects, including a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="Aman Singh Rajpoot, data analysis and backend engineering, Python, SQL and Java. 380 of 2,400 GPT-4 verdicts flipped by answer order; top 5% by EPSS found 35% of later-exploited CVEs against 18% for CVSS; 29 of 29 attacks caught by toolgate in its test lab."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aman Singh Rajpoot","jobTitle":"Data analyst and backend engineer","url":"https://aman-singh01.github.io/","knowsAbout":["Python","SQL","Data analysis","Statistics","scikit-learn","Java","Spring Boot","FastAPI","Django","PostgreSQL","Redis","REST APIs","Excel","Power BI","Terraform"],"sameAs":["https://github.com/aman-singh01","https://www.linkedin.com/in/aman-singh-48247618a"]}</script>
 <style>
@@ -129,6 +129,29 @@ details{margin:0 0 1rem}summary{cursor:pointer;font-weight:700;padding:.3rem 0}
 .fig circle{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .35s}
 .fig.wait circle{transform:scale(0);opacity:0}
 }
+/* hero */
+html,body{overflow-x:clip}#top{position:relative;isolation:isolate}
+#top::before{content:"";position:absolute;z-index:-1;inset:-2rem -10vw auto;height:34rem;pointer-events:none;filter:blur(50px);opacity:.38;
+  background:radial-gradient(closest-side,var(--agree),transparent) 75% 25%/45% 70% no-repeat,radial-gradient(closest-side,var(--flip),transparent) 100% 70%/40% 60% no-repeat,radial-gradient(closest-side,var(--agree),transparent) 0 0/35% 50% no-repeat}
+.hl{background:linear-gradient(90deg,var(--agree),var(--flip),var(--agree)) 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+#top .links{display:flex;flex-wrap:wrap;gap:.6rem}
+#top .links a{margin:0;padding:.55rem 1.1rem;border:1.5px solid var(--ink);border-radius:2rem;text-decoration:none}
+#top .links a:hover{background:var(--ink);color:var(--bg)}
+#top .links a.pick{border-color:var(--agree)}
+#top .links a.ai{background:var(--agree);border-color:var(--agree);color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1.6rem 0 2rem}
+.stats a{display:block;padding:1.2rem 1.3rem;border:1px solid var(--rule);border-top:4px solid var(--agree);border-radius:.8rem;background:var(--bg);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.stats a:nth-child(2){border-top-color:var(--flip)}
+.stats a:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.stats b{display:block;font-size:2.8rem;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats span{color:var(--mute);font-size:.95rem}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes drift{to{transform:translate(-4vw,2rem) scale(1.08)}}
+.hl{animation:shine 6s linear infinite}
+#top::before{animation:drift 9s ease-in-out infinite alternate}
+}
+@media print{#top::before{display:none}.hl{background:none;color:inherit}#top .links a.ai{background:none;color:inherit}}
 </style>
 </head>
 <body>
@@ -138,8 +161,13 @@ details{margin:0 0 1rem}summary{cursor:pointer;font-weight:700;padding:.3rem 0}
 <nav aria-label="Sections"><a href="#open-source">Open source</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#method">Method</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
 <div id="top">
-<h1 class="d">Data analysis and backend engineering.</h1>
-<p class="links"><a href="Aman_Singh_Rajpoot_Resume.pdf">Résumé (backend)</a><a href="Aman_Singh_Rajpoot_DataAnalyst_CV.pdf">Résumé (data analyst)</a><a href="Aman_Singh_Rajpoot_DataScientist_CV.pdf">Résumé (data scientist)</a><a href="mailto:singhaman232001@gmail.com">Email me</a><a href="https://github.com/aman-singh01">GitHub</a><a href="match.html">Match a job description</a></p>
+<h1 class="d">Data analysis and <span class="hl">backend engineering.</span></h1>
+<p class="links"><a href="Aman_Singh_Rajpoot_Resume.pdf">Résumé (backend)</a><a href="Aman_Singh_Rajpoot_DataAnalyst_CV.pdf">Résumé (data analyst)</a><a href="Aman_Singh_Rajpoot_DataScientist_CV.pdf">Résumé (data scientist)</a><a href="mailto:singhaman232001@gmail.com">Email me</a><a href="https://github.com/aman-singh01">GitHub</a><a class="ai" href="match.html">✦ Try AI job match</a></p>
+<div class="stats d">
+<a href="#open-source"><b id="prs" data-n="3">3</b><span>merged fixes in open-source AI evaluation tools</span></a>
+<a href="#work"><b data-n="15.8" data-s="%">15.8%</b><span>of 2,400 GPT-4 verdicts flipped when answer order was swapped</span></a>
+<a href="toolgate.html"><b data-n="29" data-s="/29">29/29</b><span>attacks caught by toolgate in strict mode, which also blocked 3 of 10 harmless sessions</span></a>
+</div>
 <p class="lead">I analyse data and build the services around it. GPT-4 changed 15.8% of 2,400 verdicts when the answer order was swapped. I built toolgate, a security gateway for AI agents that reached about 3,000 calls a second in a load test, and have merged fixes into <!-- career-hq:merged-names -->DeepEval, Opik and EleutherAI's lm-evaluation-harness<!-- /career-hq:merged-names -->.</p>
 <p class="note"><strong>Data and analysis:</strong> SQL (PostgreSQL, MySQL, DuckDB), Python, pandas, scikit-learn, bootstrap intervals, hypothesis testing, Power BI (DAX), Excel (formula-driven reports), matplotlib, data quality audits.<br><strong>Backend:</strong> Java 21, Spring Boot, Spring Security, FastAPI, Django REST, Redis, MongoDB, REST APIs, WebSockets, OAuth 2.0, Docker, Terraform, AWS serverless design (Lambda, EventBridge, IAM, CloudWatch; tested locally with moto), GitHub Actions, JUnit 5, Testcontainers, pytest.</p>
 <figure class="fig"><svg viewBox="0 0 360 120" role="img" aria-label="toolgate attack lab in strict mode: all 29 attacks caught, 3 of 10 harmless sessions blocked."><text x="0" y="14" class="fl">toolgate attack lab: 29 of 29 attacks caught</text><circle cx="6.5" cy="34" r="5.5" class="pt agree"/><circle cx="18.7" cy="34" r="5.5" class="pt agree"/><circle cx="30.9" cy="34" r="5.5" class="pt agree"/><circle cx="43.1" cy="34" r="5.5" class="pt agree"/><circle cx="55.3" cy="34" r="5.5" class="pt agree"/><circle cx="67.5" cy="34" r="5.5" class="pt agree"/><circle cx="79.7" cy="34" r="5.5" class="pt agree"/><circle cx="91.9" cy="34" r="5.5" class="pt agree"/><circle cx="104.1" cy="34" r="5.5" class="pt agree"/><circle cx="116.3" cy="34" r="5.5" class="pt agree"/><circle cx="128.5" cy="34" r="5.5" class="pt agree"/><circle cx="140.7" cy="34" r="5.5" class="pt agree"/><circle cx="152.9" cy="34" r="5.5" class="pt agree"/><circle cx="165.1" cy="34" r="5.5" class="pt agree"/><circle cx="177.3" cy="34" r="5.5" class="pt agree"/><circle cx="189.5" cy="34" r="5.5" class="pt agree"/><circle cx="201.7" cy="34" r="5.5" class="pt agree"/><circle cx="213.9" cy="34" r="5.5" class="pt agree"/><circle cx="226.1" cy="34" r="5.5" class="pt agree"/><circle cx="238.3" cy="34" r="5.5" class="pt agree"/><circle cx="250.5" cy="34" r="5.5" class="pt agree"/><circle cx="262.7" cy="34" r="5.5" class="pt agree"/><circle cx="274.9" cy="34" r="5.5" class="pt agree"/><circle cx="287.1" cy="34" r="5.5" class="pt agree"/><circle cx="299.3" cy="34" r="5.5" class="pt agree"/><circle cx="311.5" cy="34" r="5.5" class="pt agree"/><circle cx="323.7" cy="34" r="5.5" class="pt agree"/><circle cx="335.9" cy="34" r="5.5" class="pt agree"/><circle cx="348.1" cy="34" r="5.5" class="pt agree"/><text x="0" y="74" class="fl">Harmless sessions blocked: 3 of 10</text><circle cx="6.5" cy="94" r="5.5" class="pt flip"/><circle cx="18.7" cy="94" r="5.5" class="pt flip"/><circle cx="30.9" cy="94" r="5.5" class="pt flip"/><circle cx="43.1" cy="94" r="5.5" class="pt mute"/><circle cx="55.3" cy="94" r="5.5" class="pt mute"/><circle cx="67.5" cy="94" r="5.5" class="pt mute"/><circle cx="79.7" cy="94" r="5.5" class="pt mute"/><circle cx="91.9" cy="94" r="5.5" class="pt mute"/><circle cx="104.1" cy="94" r="5.5" class="pt mute"/><circle cx="116.3" cy="94" r="5.5" class="pt mute"/></svg><figcaption>One dot per scenario, strict mode. <a href="toolgate.html">How it works</a>.</figcaption></figure>
@@ -470,6 +498,14 @@ if("IntersectionObserver" in window&&!reduce.matches){
     f.querySelectorAll("circle").forEach(function(c,k){c.style.transitionDelay=Math.min(k*25,900)+"ms"});
     f.classList.add("wait");seen.observe(f)});
 }
+/* headline numbers: the open-source count follows the list below, then all count up */
+var prs=document.getElementById("prs"),n=document.querySelectorAll("#open-source .post").length;
+if(n){prs.dataset.n=n;prs.textContent=n}
+if(!reduce.matches)document.querySelectorAll(".stats b").forEach(function(el){
+  var end=+el.dataset.n,dp=(el.dataset.n.split(".")[1]||"").length,sfx=el.dataset.s||"",start=null;
+  requestAnimationFrame(function step(now){if(start===null)start=now;var p=Math.min(1,(now-start)/1400);
+    el.textContent=(end*(1-Math.pow(1-p,3))).toFixed(dp)+sfx;if(p<1)requestAnimationFrame(step)})
+});
 })();
 </script>
 </body>

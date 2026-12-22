@@ -11,6 +11,7 @@ const CV = {
 // Each entry: what was done, where to check it, the roles it supports, and the skill words it shows.
 const EVIDENCE = [
   ["SQL analysis of 336,776 flights (2013) and 435,352 (2023) with CTEs and window functions in DuckDB.", "flights.html", "NYC flight delays", ["analyst"], ["sql", "duckdb", "cte", "window functions", "data analysis"]],
+  ["Weather model and placebo tests on whether Delhi's pollution curbs reduced PM2.5.", "https://github.com/aman-singh01/delhi-air-restrictions", "Delhi air study", ["analyst", "scientist"], ["python", "pandas", "scikit-learn", "statistics", "hypothesis testing", "data analysis", "machine learning", "data visualisation", "data visualization"]],
   ["Power BI dashboard with DAX measures and 95% Wilson intervals.", "https://github.com/aman-singh01/nyc-flight-delays-sql/tree/main/powerbi", "Power BI build", ["analyst"], ["power bi", "dax", "dashboard", "data visualisation", "data visualization", "reporting"]],
   ["Excel workbook driven by SUMIFS formulas over a table, with a Power Query script.", "https://github.com/aman-singh01/flight-delays-excel", "Excel workbook", ["analyst"], ["excel", "power query", "reporting"]],
   ["Browser tool with 30+ data quality checks for Excel and CSV files.", "https://aman-singh01.github.io/spreadsheet-quality-checker/", "Data quality checker", ["analyst"], ["data quality", "data cleaning", "excel", "csv"]],

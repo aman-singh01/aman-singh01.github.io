@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman Singh Rajpoot: data analysis and backend engineering, Python, SQL and Java</title>
 <meta name="description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Nine projects, including a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-+uZg8mL+hxcvAag1DbPgcwOOP25hk9g+cEB16diw0lk='; script-src 'sha256-Zk94+znsSUhATgpRF0QXlA7OVOdF97P6Lsv70Zaela4='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-wtMqYMXC1RMLvArIq2zgDFR7gUmxbkFPYvbBnHqopfU='; script-src 'sha256-tiZOWHM9d2PKgIZyoelt7Po+4VOLH8HSerBR5JV1Rsc='; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315201e'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23ff7ea0'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: data analysis and backend engineering, Python, SQL and Java"><meta property="og:description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Nine projects, including a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="Aman Singh Rajpoot, data analysis and backend engineering, Python, SQL and Java. 380 of 2,400 GPT-4 verdicts flipped by answer order; top 5% by EPSS found 35% of later-exploited CVEs against 18% for CVSS; 29 of 29 attacks caught by toolgate in its test lab."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aman Singh Rajpoot","jobTitle":"Data analyst and backend engineer","url":"https://aman-singh01.github.io/","knowsAbout":["Python","SQL","Data analysis","Statistics","scikit-learn","Java","Spring Boot","FastAPI","Django","PostgreSQL","Redis","REST APIs","Excel","Power BI","Terraform"],"sameAs":["https://github.com/aman-singh01","https://www.linkedin.com/in/aman-singh-48247618a"]}</script>
 <style>
@@ -115,6 +115,20 @@ footer{padding:4rem 0 3rem;color:var(--mute);font-size:.95rem}
 .roles button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 details{margin:0 0 1rem}summary{cursor:pointer;font-weight:700;padding:.3rem 0}
 .links a.pick{color:var(--agree)}
+/* motion: only for visitors who have not asked for less of it */
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#top>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards}
+#top>:nth-child(2){animation-delay:.1s}#top>:nth-child(3){animation-delay:.2s}#top>:nth-child(4){animation-delay:.3s}#top>:nth-child(n+5){animation-delay:.4s}
+.links a,.top nav a{transition:color .2s,transform .2s}
+.links a:hover{color:var(--agree);transform:translateY(-2px)}.top nav a:hover{color:var(--agree)}
+.roles button,#swap,#boot{transition:transform .15s,background-color .2s,color .2s}
+.roles button:hover,#swap:hover,#boot:hover:not(:disabled){transform:translateY(-2px)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.fig circle{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .35s}
+.fig.wait circle{transform:scale(0);opacity:0}
+}
 </style>
 </head>
 <body>
@@ -446,6 +460,16 @@ rb.addEventListener("click",function(e){var r=e.target.dataset&&e.target.dataset
   history.replaceState(null,"",(r==="all"?location.pathname:"?role="+r)+"#work")});
 rb.hidden=false;
 var want=new URLSearchParams(location.search).get("role");if(want)show(want);
+/* reveal sections and draw chart dots as they scroll into view */
+if("IntersectionObserver" in window&&!reduce.matches){
+  var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    e.target.classList.add("in");e.target.classList.remove("wait");seen.unobserve(e.target)})},{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll("main section h2,.post,.proj,.lab").forEach(function(el){
+    if(el.getBoundingClientRect().top>innerHeight){el.classList.add("rv");seen.observe(el)}});
+  document.querySelectorAll("figure.fig").forEach(function(f){
+    f.querySelectorAll("circle").forEach(function(c,k){c.style.transitionDelay=Math.min(k*25,900)+"ms"});
+    f.classList.add("wait");seen.observe(f)});
+}
 })();
 </script>
 </body>

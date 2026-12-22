@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match a job description | Aman Singh Rajpoot</title>
+<meta name="description" content="Paste a job description and see which of Aman Singh Rajpoot's projects relate to each line, and which lines nothing covers. Runs in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-522D9H72i1LFCCZKRWd7TVmdj7uNeUFbAOSZyHQ6gf8='; script-src 'self' blob: https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src blob: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<style>:root{--bg:#f1f3ee;--ink:#15201e;--mute:#56625e;--rule:#d3d8d0;--agree:#0d6b63;--flip:#b3204f}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1715;--ink:#e3ebe7;--mute:#9aa8a2;--rule:#27322f;--agree:#5fd0c3;--flip:#ff7ea0}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Charter,Georgia,serif}
+main{max-width:44rem;margin:0 auto;padding:2rem 1.2rem 4rem}
+h1,h2,.d,button{font-family:Bahnschrift,'Segoe UI Variable Display','Helvetica Neue',Arial,sans-serif}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 1rem}
+a{color:inherit}p.mute,small{color:var(--mute)}
+textarea{box-sizing:border-box;width:100%;min-height:14rem;padding:.8rem;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--mute);border-radius:.5rem}
+button{font-size:1rem;font-weight:700;padding:.7rem 1.4rem;border:0;border-radius:2rem;background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.row{border-top:1px solid var(--rule);padding:1rem 0}.row h3{margin:0 0 .4rem;font-size:1.05rem}.row p{margin:.3rem 0}
+.none h3,.gap{color:var(--flip)}
+</style>
+</head>
+<body>
+<main>
+<p class="d"><a href="index.html">Aman Singh Rajpoot</a></p>
+<h1>Match a job description</h1>
+<p>Paste a job description. Each line is compared with work on this site, and the lines nothing covers are shown too.</p>
+<p class="mute">A small open model (all-MiniLM-L6-v2) runs in your browser. The text you paste is not sent anywhere. The first run downloads the model from jsDelivr and Hugging Face, a few tens of megabytes.</p>
+<label for="jd">Job description</label>
+<textarea id="jd" spellcheck="false"></textarea>
+<p><button id="go" type="button">Match</button> <span id="status" role="status"></span></p>
+<div id="results"></div>
+<p class="mute">This is a reading aid, not a score. A match means the wording is related, so open the link and judge for yourself.</p>
+<noscript><p>This page needs JavaScript.</p></noscript>
+</main>
+<script type="module" src="match.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman Singh Rajpoot: data analysis, data science and backend engineering</title>
 <meta name="description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Projects include a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-BVkqd7KNabMkw72VwMsee/4t0I47wEtuCU8mIpn5AEs='; script-src 'sha256-C0BtDL0QHepR2CDTZRg8UyrtUxBkHdgNl0wH/X1sHSM='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-BVkqd7KNabMkw72VwMsee/4t0I47wEtuCU8mIpn5AEs='; script-src 'sha256-gRmNzj3+KNSj0Jliw0yq46EACbN5rn4xB6zj6U+MvKU='; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315201e'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23ff7ea0'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: data analysis, data science and backend engineering"><meta property="og:description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Projects include a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="Aman Singh Rajpoot, data analysis, data science and backend engineering. 380 of 2,400 GPT-4 verdicts flipped by answer order; top 5% by EPSS found 35% of later-exploited CVEs against 18% for CVSS; 29 of 29 attacks caught by toolgate in its test lab."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aman Singh Rajpoot","jobTitle":"Data analyst and backend engineer","url":"https://aman-singh01.github.io/","knowsAbout":["Python","SQL","Data analysis","Statistics","scikit-learn","Java","Spring Boot","FastAPI","Django","PostgreSQL","Redis","REST APIs","React","Next.js","TypeScript","Excel","Power BI","Terraform"],"sameAs":["https://github.com/aman-singh01","https://www.linkedin.com/in/aman-singh-48247618a"]}</script>
 <style>
@@ -321,6 +321,31 @@ html,body{overflow-x:clip}#top{position:relative;isolation:isolate}
 </article>
 </div>
 
+<div data-g="sales">
+<article class="proj" data-p="sales">
+<div>
+<h3 class="d">Sales visit priorities</h3>
+<p class="tag">Which stores should a sales rep visit first? An answer from 12.5 million invoice lines.</p>
+<ul>
+<li>Diageo's share of what Iowa stores spend on spirits looks steady: 20.0% in the 2022 season and 20.3% in 2026. Behind that average, 100 stores, 5% of the total, hold 48% of the share it lost in a year: $698,000 in six months.</li>
+<li>Three yearly tests looked at how much of the lost share was still missing a year later. The 100 stores from this ranking held more of it than the usual list, the biggest drops in sales, every time. A machine-learning model did no better, so I kept the simple rule.</li>
+</ul>
+<p class="limit">Limits: it shows where share was lost, not why; there is no record of sales visits, so it cannot prove that visits work; and between 5% and 67% of a year's loss lasted, so the prize is smaller than $698,000.</p>
+<details><summary class="d">More detail and sources</summary>
+<ul>
+<li>Public invoice data from the State of Iowa, January 2022 to November 2026, cleaned and ranked in SQL. 116 stores had changed account number; without linking them, 43 would have looked like lost customers.</li>
+<li>A Power BI report with DAX headlines that rewrite themselves when someone filters by chain, county or rival bottle, and a chart of each store's past seasons on hover.</li>
+<li>A web dashboard with a searchable visit list, a one-page summary for managers, and CI that checks the README numbers. An independent analysis, not connected with Diageo or the State of Iowa.</li>
+</ul>
+<p class="stack">Built with SQL, DuckDB, Python, pandas, bootstrap intervals, Power BI and GitHub Actions.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/sales-visit-priorities/tree/main/results">result files</a>, <a href="https://github.com/aman-singh01/sales-visit-priorities/tree/main/.github/workflows">CI</a>.</p>
+</details>
+<p class="links"><a href="https://aman-singh01.github.io/sales-visit-priorities/">Live dashboard</a><a href="https://aman-singh01.github.io/sales-visit-priorities/summary.html">One-page summary</a><a href="https://github.com/aman-singh01/sales-visit-priorities/tree/main/powerbi">Power BI report</a><a href="https://github.com/aman-singh01/sales-visit-priorities">Code</a></p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Share still missing a year later, for 100 stores picked by this ranking and by the biggest drop in sales. 2023 list: $48,000 against -$149,000. 2024 list: $377,000 against $70,000. 2025 list: $467,000 against $268,000."><text x="24" y="16" class="fl">2023 list, this ranking: $48,000</text><rect x="100" y="21" width="24" height="10" class="agree"/><line x1="100" y1="19" x2="100" y2="33" class="axis"/><text x="24" y="44" class="fl">Biggest drop in sales: -$149,000</text><rect x="25.5" y="49" width="74.5" height="10" class="flip"/><line x1="100" y1="47" x2="100" y2="61" class="axis"/><text x="24" y="78" class="fl">2024 list, this ranking: $377,000</text><rect x="100" y="83" width="188.5" height="10" class="agree"/><line x1="100" y1="81" x2="100" y2="95" class="axis"/><text x="24" y="106" class="fl">Biggest drop in sales: $70,000</text><rect x="100" y="111" width="35" height="10" class="flip"/><line x1="100" y1="109" x2="100" y2="123" class="axis"/><text x="24" y="140" class="fl">2025 list, this ranking: $467,000</text><rect x="100" y="145" width="233.5" height="10" class="agree"/><line x1="100" y1="143" x2="100" y2="157" class="axis"/><text x="24" y="168" class="fl">Biggest drop in sales: $268,000</text><rect x="100" y="173" width="134" height="10" class="flip"/><line x1="100" y1="171" x2="100" y2="185" class="axis"/></svg><figcaption>Lost share still missing a year later, for 100 stores picked each way. Below zero, those stores had won share back. Drawn to scale.</figcaption></figure>
+</article>
+</div>
+
 <div data-g="flights">
 <article class="proj" data-p="flights">
 <div>
@@ -530,12 +555,12 @@ matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){h
 hdraw(false);
 
 /* role views */
-var views={all:["judge","gate","flights","air","khoj","cve","india","sheet"],analyst:["flights","air","sheet","judge","cve","india","khoj","gate"],
-  backend:["gate","khoj","india","judge","sheet","flights","cve","air"],scientist:["judge","cve","flights","air","gate","khoj","india","sheet"]};
+var views={all:["judge","gate","flights","air","sales","khoj","cve","india","sheet"],analyst:["sales","flights","air","sheet","judge","cve","india","khoj","gate"],
+  backend:["gate","khoj","india","judge","sheet","sales","flights","cve","air"],scientist:["judge","cve","flights","air","sales","gate","khoj","india","sheet"]};
 var cvs={analyst:"Aman_Singh_Rajpoot_DataAnalyst_CV.pdf",backend:"Aman_Singh_Rajpoot_Resume.pdf",scientist:"Aman_Singh_Rajpoot_DataScientist_CV.pdf"};
 var heroes={
   analyst:['Data analyst: <span class="hl">SQL, Python and Power&nbsp;BI.</span>',
-    "I analyse data and show how far to trust the result. In New York flight data for 2013, 11.9% of departures before 8 am were late, against 26.7% of later ones."],
+    "I analyse data and show how far to trust the result. In 12.5 million sales records, I found the 100 stores that hold 48% of a supplier's lost share, and tested the ranking on three years."],
   backend:['Backend developer: <span class="hl">Java, Spring Boot and Python.</span>',
     "I build backend services and the apps on top of them, and I test what they claim. I built toolgate, a security gateway for AI agents that reached 2,000 to 3,000 calls per second in load tests."],
   scientist:['Data science: <span class="hl">model evaluation and statistics.</span>',
@@ -544,7 +569,7 @@ var h1=document.getElementById("headline"),intro=document.getElementById("intro"
   skd=sk.firstElementChild,skb=sk.lastElementChild,plain=[h1.innerHTML,intro.textContent];
 var s3=document.getElementById("stat3"),s3b=s3.firstElementChild,s3s=s3.lastElementChild,
   s3plain=["toolgate.html","29","/29","29/29",s3s.textContent],
-  s3analyst=["flights.html","11.9","%","11.9%","of New York flights before 8 am were late in 2013, against 26.7% of later ones"];
+  s3analyst=["https://aman-singh01.github.io/sales-visit-priorities/","48","%","48%","of the share a supplier lost sits in 100 stores, 5% of the total: the ones to visit first"];
 var ot=document.getElementById("open-to"),otPlain=ot.textContent,
   otRole={analyst:"Open to data analyst roles.",scientist:"Open to data scientist and AI evaluation roles.",backend:"Open to backend and full-stack roles."};
 function hero(role){

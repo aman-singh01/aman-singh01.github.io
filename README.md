@@ -22,6 +22,7 @@ Every figure on the site comes from a result file or a test run in the project r
 - [toolgate](https://github.com/aman-singh01/toolgate): the attack lab scorecard and throughput benchmark
 - [judgemeter](https://github.com/aman-singh01/judgemeter): the MT-Bench and LLMBar studies
 - [sales-visit-priorities](https://github.com/aman-singh01/sales-visit-priorities): the store ranking, its three yearly tests and the Power BI report
+- [quarterly-business-review](https://github.com/aman-singh01/quarterly-business-review): the sales bridge, the luck test, the forecast and the Tableau dashboard
 - [nyc-flight-delays-sql](https://github.com/aman-singh01/nyc-flight-delays-sql): the flight-delay analysis and model
 - [khoj-nepal-floods](https://github.com/aman-singh01/khoj-nepal-floods): the name-matching evaluation and the test counts
 - [exploited-or-not](https://github.com/aman-singh01/exploited-or-not): the CVSS and EPSS study, with its results file and analysis plan

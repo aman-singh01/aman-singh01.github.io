@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman Singh Rajpoot: data analyst, data scientist and backend developer</title>
 <meta name="description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Projects include a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-BVkqd7KNabMkw72VwMsee/4t0I47wEtuCU8mIpn5AEs='; script-src 'sha256-EnNE3ImRxKB/JT9XbQFTCf90XyE1o49pXfqFs3qHSKU='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-b+ix7xZro38yTjTPb60EU0c+ReUa/JbNSS9UAn42Bk0='; script-src 'sha256-PoqRdnp+Ysck3dsYtFaGRgLzKdoUG/ykMkCIA8y/SQ0='; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315201e'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23ff7ea0'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: data analyst, data scientist and backend developer"><meta property="og:description" content="Aman Singh Rajpoot analyses data and builds backend services in Python, SQL and Java. Projects include a study of how often GPT-4 flips its verdict when answer order is swapped, a test of CVSS against EPSS on CISA's exploited-vulnerability list, an SQL analysis of 336,776 flights, and toolgate, a Spring Boot security gateway for AI agents. Each has its numbers and limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="Aman Singh Rajpoot: I turn data into decisions and build backend systems. Data analyst, data scientist and backend developer. 48% of a supplier's lost market share sat in 100 stores, 5% of the total; 15.8% of 2,400 GPT-4 verdicts flipped by answer order; 29 of 29 attacks caught by toolgate in strict mode, which also blocked 3 of 10 harmless sessions."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aman Singh Rajpoot","jobTitle":"Data analyst, data scientist and backend developer","url":"https://aman-singh01.github.io/","knowsAbout":["Python","SQL","Data analysis","Statistics","scikit-learn","Java","Spring Boot","FastAPI","Django","PostgreSQL","Redis","REST APIs","React","Next.js","TypeScript","Excel","Power BI","Terraform"],"sameAs":["https://github.com/aman-singh01","https://www.linkedin.com/in/aman-singh-48247618a"]}</script>
 <style>
@@ -159,28 +159,93 @@ html,body{overflow-x:clip}#top{position:relative;isolation:isolate}
 .proj.brief .more{display:inline-block;font:inherit;font-size:.95rem;cursor:pointer;background:none;color:inherit;border:1px solid var(--rule);border-radius:2rem;padding:.45rem 1rem}
 }
 @media print{#top::before{display:none}.hl{background:none;color:inherit}#top .links a.pick{background:none;color:inherit}}
+/* finish, shared with work-with-me.html */
+.stage{--bg:#0b2626;--ink:#eff5ef;--mute:#bdd2cb;--rule:#24504c;--agree:#62d3c6;--flip:#ff7ea0;position:relative;isolation:isolate;color:var(--ink);color-scheme:dark}
+.stage::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background-color:#0b2626}
+.open::before{background-image:linear-gradient(#0b2626,#0b262600 11rem),radial-gradient(circle,#62d3c62e 1px,#0000 1.6px),radial-gradient(48rem 34rem at 74% 52%,#18544d 0,#14474380 48%,#0000 74%);background-size:auto,26px 26px,auto;background-position:0 0,50% 0,0 0}
+.close::before{background-image:radial-gradient(circle,#62d3c624 1px,#0000 1.6px),radial-gradient(44rem 30rem at 18% 100%,#164a45 0,#0000 72%);background-size:26px 26px,auto;background-position:50% 0,0 0}
+.stage{--hollow:#eff5ef}
+.stage.open::before{top:-2px}
+#top::before{display:none}#top>*{animation:none}
+.hl{background:none;color:var(--agree);animation:none}
+.hero{padding:clamp(2.2rem,5vw,4rem) 0 clamp(1.5rem,3vw,2.5rem)}
+.hero h1{margin:0 0 1.2rem;max-width:18ch;font-size:clamp(2.5rem,5vw,3.9rem);line-height:1.04;text-wrap:balance}
+.hero.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem clamp(2rem,4vw,3.5rem);align-items:center}
+.hero p{margin:0 0 1.4rem}
+#open-to{font-size:1.15rem;font-weight:400;color:var(--mute)}
+#top .links{gap:.6rem .7rem;align-items:center;margin:0}
+#top .links a{border-color:#62d3c680;background:#0b2626}
+#top .links a.pick{background:var(--agree);border-color:var(--agree);color:#0b2626}
+#top .links a:hover{background:var(--ink);border-color:var(--ink);color:#0b2626}
+#top .links a:not(.cv):not(#mail){border:0;background:none;padding:.55rem .5rem;text-decoration:underline}
+#top .links a:not(.cv):not(#mail):hover{color:var(--agree)}
+.three3{margin:0}
+#board{display:block;width:calc(100% + clamp(0rem,5vw,4rem));margin-left:-1.5rem;aspect-ratio:1.42}
+.three3 figcaption{font-size:.95rem;color:var(--mute);max-width:32rem}
+.stats{margin:0;padding:0 0 clamp(2.5rem,6vw,4.5rem);gap:0 2.5rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stats a,.stats a:nth-child(2){border:0;border-top:1px solid #62d3c64d;border-radius:0;background:none;padding:1.4rem 0 0}
+.stats a:hover{transform:none;box-shadow:none;border-top-color:var(--agree)}
+.stats a:hover b{color:var(--agree)}
+.stats b{font-size:3.2rem}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2rem clamp(2rem,6vw,5rem);padding:clamp(3rem,7vw,5rem) 0 0;align-items:start}
+.about .lead{color:var(--ink);font-size:1.28rem;margin:0;grid-column:1}
+.about .note{grid-column:1;margin:0;font-size:1rem}
+.about .fig{grid-column:2;grid-row:1/span 2}
+@media (min-width:52.01rem){.about:has(>.fig[hidden]) .note{grid-column:2;grid-row:1}}
+section>h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.08;letter-spacing:-.03em}
+.fig{--bg:#0b2626;--ink:#eff5ef;--mute:#bdd2cb;--rule:#24504c;--agree:#62d3c6;--flip:#ff7ea0;--hollow:#eff5ef;color:var(--ink);padding:clamp(1.4rem,3vw,2.1rem);border-radius:18px;background:#0b2626 radial-gradient(circle,#62d3c61f 1.3px,#0000 1.9px) 0 0/20px 20px}
+.fig svg{max-width:none}.fig figcaption{max-width:none}
+.proj{padding:clamp(2.6rem,6vw,4.5rem) 0;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+.proj h3{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.proj .tag{font-size:1.12rem}
+.proj ul{list-style:none;padding:0}
+.proj li{position:relative;padding-left:1.5rem;margin:.8rem 0}
+.proj li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:.55rem;border-radius:50%;background:var(--agree)}
+dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}dt{font-family:Bahnschrift,"Segoe UI Variable Display","SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:1.25rem}dd{max-width:none}
+#open-source,#writing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.2rem}
+#writing{grid-template-columns:repeat(2,minmax(0,1fr))}
+#open-source>h2,#writing>h2{grid-column:1/-1}
+#open-source .post{border-top:3px solid var(--agree);padding-top:1.2rem}
+.post h3{line-height:1.25;margin-bottom:.6rem}
+.habits>div{border-top:3px solid var(--agree);padding-top:1.1rem}
+#contact{margin-top:clamp(3.5rem,9vw,7rem);padding:clamp(3rem,7vw,5.5rem) 0}
+#contact p{font-size:1.15rem;max-width:44rem}
+#top .links a{order:1}#top .links::before{content:"";flex-basis:100%;order:2}#top .links a:not(.cv):not(#mail){order:3;padding-left:0;margin-right:1rem}
+.lab{margin-bottom:2.5rem}
+@media screen and (min-width:52.01rem){#projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(2rem,5vw,4rem)}#projects>*{grid-column:1/-1}#projects>:has(>.proj.brief:only-child){grid-column:auto}}
+.proj.brief{padding:2rem 0 1.6rem}.proj.brief h3{font-size:1.6rem}
+@media (max-width:52rem){.hero.three,.about,.proj{grid-template-columns:minmax(0,1fr)}.about>*{grid-column:1!important;grid-row:auto!important}#board{width:100%;margin-left:0}.stats,#open-source,#writing{grid-template-columns:minmax(0,1fr)}.stats{gap:1.4rem}dl{grid-template-columns:minmax(0,1fr)}dt{padding-bottom:0}dd{border-top:0;padding-top:.5rem}}
+@media print{.stage,.fig{--bg:#fff;--ink:#15201e;--mute:#53605c;--rule:#cdd3cb;--agree:#0e6b66;--flip:#b81d4f;--hollow:#15201e;color:#15201e;background:none;padding:0}.stage::before,.three3{display:none}#top .links a,#top .links a.pick{background:none;color:inherit}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="w">
-<header class="top d"><a class="name" href="#top">Aman Singh Rajpoot</a>
+<header class="top d stage"><a class="name" href="#top">Aman Singh Rajpoot</a>
 <nav aria-label="Sections"><a href="#background">Experience</a><a href="#open-source">Open source</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#method">Method</a><a href="#contact">Contact</a></nav></header>
 <main id="main">
 <div id="top">
+<div class="stage open">
+<div class="hero">
+<div>
 <h1 class="d" id="headline">I turn data into decisions and <span class="hl">build backend systems.</span></h1>
 <p><strong id="open-to">Data analyst, data scientist and backend developer.</strong></p>
 <p class="links"><a class="cv" href="Aman_Singh_Rajpoot_Resume.pdf">Résumé (backend)</a><a class="cv" href="Aman_Singh_Rajpoot_DataAnalyst_CV.pdf">Résumé (data analyst)</a><a class="cv" href="Aman_Singh_Rajpoot_DataScientist_CV.pdf">Résumé (data scientist)</a><a id="mail" href="mailto:singhaman232001@gmail.com">Email me</a><a href="https://www.linkedin.com/in/aman-singh-48247618a">LinkedIn</a><a href="https://github.com/aman-singh01">GitHub</a><a href="match.html">Match a job description</a></p>
+</div>
+<figure class="three3" id="three" hidden><canvas id="board" role="img" aria-label="2,400 coins, one for each GPT-4 verdict. 380 of them, 15.8 percent, turn over when the answer order is swapped."></canvas>
+<figcaption>2,400 GPT-4 verdicts. 380 flip when the answer order is swapped. Which ones flip here is random; the count is real.</figcaption></figure>
+</div>
 <div class="stats d">
 <a href="#open-source"><b id="prs" data-n="3">3</b><span>merged fixes in open-source AI evaluation tools</span></a>
 <a href="#work"><b data-n="15.8" data-s="%">15.8%</b><span>of 2,400 GPT-4 verdicts flipped when answer order was swapped</span></a>
 <a id="stat3" href="toolgate.html"><b data-n="29" data-s="/29">29/29</b><span>attacks caught by toolgate in strict mode, which also blocked 3 of 10 harmless sessions</span></a>
 </div>
+</div>
+<div class="about">
 <p class="lead"><span id="intro">I analyse data and build the services around it. GPT-4 changed 15.8% of 2,400 verdicts when the answer order was swapped. I built toolgate, a security gateway for AI agents that reached 2,000 to 3,000 calls per second in load tests.</span> I worked as an AI/LLM Analyst at Innodata until October 2026, and I have merged fixes into <!-- career-hq:merged-names -->DeepEval, Opik and EleutherAI's lm-evaluation-harness<!-- /career-hq:merged-names -->.</p>
 <p class="note" id="skills"><span><strong>Data and analysis:</strong> SQL (PostgreSQL, MySQL, DuckDB), Python, pandas, scikit-learn, bootstrap intervals, hypothesis testing, Power BI (DAX), Excel (formula-driven reports), matplotlib, data quality audits.</span><br><span><strong>Backend and full stack:</strong> Java 21, Spring Boot, Spring Security, FastAPI, Django REST, Redis, MongoDB, REST APIs, WebSockets, OAuth 2.0, React, Next.js, TypeScript, Docker, Terraform, AWS serverless design (Lambda, EventBridge, IAM, CloudWatch; tested locally with moto), GitHub Actions, JUnit 5, Testcontainers, pytest.</span></p>
 <figure class="fig"><svg viewBox="0 0 360 120" role="img" aria-label="toolgate attack lab in strict mode: all 29 attacks caught, 3 of 10 harmless sessions blocked."><text x="0" y="14" class="fl">toolgate attack lab: 29 of 29 attacks caught</text><circle cx="6.5" cy="34" r="5.5" class="pt agree"/><circle cx="18.7" cy="34" r="5.5" class="pt agree"/><circle cx="30.9" cy="34" r="5.5" class="pt agree"/><circle cx="43.1" cy="34" r="5.5" class="pt agree"/><circle cx="55.3" cy="34" r="5.5" class="pt agree"/><circle cx="67.5" cy="34" r="5.5" class="pt agree"/><circle cx="79.7" cy="34" r="5.5" class="pt agree"/><circle cx="91.9" cy="34" r="5.5" class="pt agree"/><circle cx="104.1" cy="34" r="5.5" class="pt agree"/><circle cx="116.3" cy="34" r="5.5" class="pt agree"/><circle cx="128.5" cy="34" r="5.5" class="pt agree"/><circle cx="140.7" cy="34" r="5.5" class="pt agree"/><circle cx="152.9" cy="34" r="5.5" class="pt agree"/><circle cx="165.1" cy="34" r="5.5" class="pt agree"/><circle cx="177.3" cy="34" r="5.5" class="pt agree"/><circle cx="189.5" cy="34" r="5.5" class="pt agree"/><circle cx="201.7" cy="34" r="5.5" class="pt agree"/><circle cx="213.9" cy="34" r="5.5" class="pt agree"/><circle cx="226.1" cy="34" r="5.5" class="pt agree"/><circle cx="238.3" cy="34" r="5.5" class="pt agree"/><circle cx="250.5" cy="34" r="5.5" class="pt agree"/><circle cx="262.7" cy="34" r="5.5" class="pt agree"/><circle cx="274.9" cy="34" r="5.5" class="pt agree"/><circle cx="287.1" cy="34" r="5.5" class="pt agree"/><circle cx="299.3" cy="34" r="5.5" class="pt agree"/><circle cx="311.5" cy="34" r="5.5" class="pt agree"/><circle cx="323.7" cy="34" r="5.5" class="pt agree"/><circle cx="335.9" cy="34" r="5.5" class="pt agree"/><circle cx="348.1" cy="34" r="5.5" class="pt agree"/><text x="0" y="74" class="fl">Harmless sessions blocked: 3 of 10</text><circle cx="6.5" cy="94" r="5.5" class="pt flip"/><circle cx="18.7" cy="94" r="5.5" class="pt flip"/><circle cx="30.9" cy="94" r="5.5" class="pt flip"/><circle cx="43.1" cy="94" r="5.5" class="pt mute"/><circle cx="55.3" cy="94" r="5.5" class="pt mute"/><circle cx="67.5" cy="94" r="5.5" class="pt mute"/><circle cx="79.7" cy="94" r="5.5" class="pt mute"/><circle cx="91.9" cy="94" r="5.5" class="pt mute"/><circle cx="104.1" cy="94" r="5.5" class="pt mute"/><circle cx="116.3" cy="94" r="5.5" class="pt mute"/></svg><figcaption>One dot per scenario, strict mode. <a href="toolgate.html">How it works</a>.</figcaption></figure>
-
-
+</div>
 </div>
 
 <section id="background" aria-labelledby="h-bg">
@@ -519,7 +584,7 @@ html,body{overflow-x:clip}#top{position:relative;isolation:isolate}
 </section>
 
 
-<section id="contact" aria-labelledby="h-contact">
+<section class="stage close" id="contact" aria-labelledby="h-contact">
 <h2 class="d" id="h-contact">Contact</h2>
 <p>Email me at <a href="mailto:singhaman232001@gmail.com">singhaman232001@gmail.com</a> or message me on <a href="https://www.linkedin.com/in/aman-singh-48247618a">LinkedIn</a>. My résumés are PDFs: <a href="Aman_Singh_Rajpoot_Resume.pdf">backend</a>, <a href="Aman_Singh_Rajpoot_DataAnalyst_CV.pdf">data analyst</a> and <a href="Aman_Singh_Rajpoot_DataScientist_CV.pdf">data scientist</a>. The code is on <a href="https://github.com/aman-singh01">GitHub</a>.</p>
 <p>I also take on freelance and contract work. <a href="work-with-me.html">See what I can build for you</a>.</p>
@@ -527,6 +592,63 @@ html,body{overflow-x:clip}#top{position:relative;isolation:isolate}
 </main>
 </div>
 <script>
+/* 3D board beside the headline */
+(function(){
+var $=function(i){return document.getElementById(i)},still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function board(){
+  var cv=$("board"),g=cv.getContext("webgl2",{alpha:true,antialias:true,failIfMajorPerformanceCaveat:true});
+  if(!g)return null;
+  var vs="#version 300 es\nlayout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec3 c;"+
+  "uniform float T,A;uniform vec2 R;uniform vec3 F,B;out vec3 col;"+
+  "mat2 r(float a){float s=sin(a),k=cos(a);return mat2(k,s,-s,k);}"+
+  "void main(){float d=(c.x+c.y)*.016+fract(sin(c.x*12.9+c.y*78.2)*437.)*.12;float t=clamp((T-d)/.85,0.,1.),e=t*t*(3.-2.*t);"+
+  "float a=3.14159*e*c.z;vec3 q=p,m=n;q.yz=r(a)*q.yz;m.yz=r(a)*m.yz;q.z+=sin(3.14159*t)*(c.z*4.6+.7);"+
+  "q.xy+=vec2(c.x-29.5,19.5-c.y);q.xy=r(R.x)*q.xy;m.xy=r(R.x)*m.xy;q.yz=r(R.y)*q.yz;m.yz=r(R.y)*m.yz;"+
+  "float l=.62+.42*max(dot(m,normalize(vec3(-.35,.55,.8))),0.);vec3 k=n.z>.5?F:n.z<-.5?B:mix(F,B,c.z*e)*.72;col=k*l;"+
+  "float D=120.,w=D-q.z,s=D/39.;gl_Position=vec4(q.x*s,q.y*s*A,(w-120.)*1.2,w);}";
+  var fs="#version 300 es\nprecision mediump float;in vec3 col;out vec4 o;void main(){o=vec4(col,1.);}";
+  var pr=g.createProgram();
+  [[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);g.attachShader(pr,s)});
+  g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return null;g.useProgram(pr);
+  var v=[],N=18,r=.41,h=.13,i,a,b,x,y,X,Y;
+  for(i=0;i<N;i++){a=i/N*6.28319;b=(i+1)/N*6.28319;x=Math.cos(a);y=Math.sin(a);X=Math.cos(b);Y=Math.sin(b);
+    [1,-1].forEach(function(z){v.push(0,0,h*z,0,0,z,x*r,y*r,h*z,0,0,z,X*r,Y*r,h*z,0,0,z)});
+    [[x,y,1],[x,y,-1],[X,Y,1],[X,Y,1],[x,y,-1],[X,Y,-1]].forEach(function(w){v.push(w[0]*r,w[1]*r,w[2]*h,w[0],w[1],0)})}
+  var hit={},co=[];
+  var sd=7,rnd=function(){sd=(sd*16807)%2147483647;return sd/2147483647},left=380;while(left){var k=Math.floor(rnd()*2400),id=k%60+","+Math.floor(k/60);if(!hit[id]){hit[id]=1;left--}}
+  for(i=0;i<2400;i++)co.push(i%60,Math.floor(i/60),hit[i%60+","+Math.floor(i/60)]?1:0);
+  function buf(d){g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(d),g.STATIC_DRAW)}
+  buf(v);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,3,g.FLOAT,false,24,0);g.enableVertexAttribArray(1);g.vertexAttribPointer(1,3,g.FLOAT,false,24,12);
+  buf(co);g.enableVertexAttribArray(2);g.vertexAttribPointer(2,3,g.FLOAT,false,0,0);g.vertexAttribDivisor(2,1);
+  g.enable(g.DEPTH_TEST);
+  var U=function(n){return g.getUniformLocation(pr,n)},uT=U("T"),uA=U("A"),uR=U("R"),uF=U("F"),uB=U("B");
+  var END=2.8,start=0,T=still?END:0,run=false,raf=0,rx=0,ry=0,tx=0,ty=0;
+  function hex(n){var s=getComputedStyle(cv).getPropertyValue(n).trim();return [1,3,5].map(function(i){return parseInt(s.substr(i,2),16)/255})}
+  function paint(){var a=hex("--agree"),b=hex("--bg");g.uniform3fv(uF,a.map(function(q,i){return q*.72+b[i]*.28}));g.uniform3fv(uB,hex("--flip"));ask()}
+  function size(){var k=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*k),q=Math.round(cv.clientHeight*k);if(w&&(cv.width!==w||cv.height!==q)){cv.width=w;cv.height=q}g.viewport(0,0,cv.width,cv.height);g.uniform1f(uA,cv.width/cv.height);ask()}
+  function ask(){if(!raf)raf=requestAnimationFrame(draw)}
+  function draw(now){
+    raf=0;if(run){if(!start)start=now;T=(now-start)/1000;if(T>=END){T=END;run=false}}
+    rx+=(tx-rx)*.09;ry+=(ty-ry)*.09;
+    var sc=still?0:Math.min(scrollY/900,1);
+    g.uniform1f(uT,T);g.uniform2f(uR,-.42+rx*.28-sc*.3,-.88+ry*.2+sc*.35);
+    g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.drawArraysInstanced(g.TRIANGLES,0,v.length/6,2400);
+    cv.dataset.frames=+(cv.dataset.frames||0)+1;
+    if(run||Math.abs(tx-rx)+Math.abs(ty-ry)>.002)ask();
+  }
+  $("three").hidden=false;document.querySelector(".hero").classList.add("three");
+  size();paint();new ResizeObserver(size).observe(cv);
+  matchMedia("(prefers-color-scheme:dark)").addEventListener("change",paint);
+  if(!still){
+    addEventListener("scroll",function(){if(scrollY<1200)ask()},{passive:true});
+    if(matchMedia("(hover:hover)").matches)document.querySelector(".hero").addEventListener("pointermove",function(e){tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;ask()});
+  }
+  cv.addEventListener("webglcontextlost",function(){$("three").hidden=true;document.querySelector(".hero").classList.remove("three")});
+  return {play:function(){start=0;T=still?END:0;run=!still;ask()}};
+}
+var three=null;try{three=board()}catch(e){$("three").hidden=true;document.querySelector(".hero").classList.remove("three")}
+if(three&&!still){var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();three.play()}},{threshold:.45});o.observe($("board"))}
+})();
 (function(){
 var N=2400,F=380,cv=document.getElementById("dots"),ctx=cv.getContext("2d");
 var btn=document.getElementById("swap"),read=document.getElementById("read");

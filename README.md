@@ -10,6 +10,7 @@ Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of
 | [Work with me](https://aman-singh01.github.io/work-with-me.html) | Freelance and contract work: what I build, an example of each, how a project runs, and a form that writes the enquiry email in the browser. |
 | [Job match](https://aman-singh01.github.io/match.html) | Paste a job description and see related work and gaps; a small model runs in the browser. |
 | [toolgate](https://aman-singh01.github.io/toolgate.html) | Case study of the Java security gateway for MCP tool calls: its defences, attack lab, batched audit writes and Redis sessions. |
+| [ClaimSaathi security](https://aman-singh01.github.io/claimsaathi-security.html) | Case study of the scans, access tests and guarded deploys added to a health insurance claims app, and their limits. |
 | [MCP tool check](https://aman-singh01.github.io/mcp-check.html) | A free in-browser checker for MCP tool definitions, using the same rules toolgate uses to hold a poisoned tool for review. |
 | [Khoj](https://aman-singh01.github.io/khoj.html) | Case study of a missing-persons finder for the 2026 Nepal floods: how name matching was measured on made-up names, and what changed. |
 | [Order matters](https://aman-singh01.github.io/order-matters.html) | Writing on how often an LLM judge changes its verdict when only the answer order changes, on two datasets. |
@@ -21,6 +22,7 @@ Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of
 Every figure on the site comes from a result file or a test run in the project repositories, not from this one:
 
 - [toolgate](https://github.com/aman-singh01/toolgate): the attack lab scorecard and throughput benchmark
+- [claimsaathi](https://github.com/aman-singh01/claimsaathi): the security pull requests and the test counts
 - [judgemeter](https://github.com/aman-singh01/judgemeter): the MT-Bench and LLMBar studies
 - [sales-visit-priorities](https://github.com/aman-singh01/sales-visit-priorities): the store ranking, its three yearly tests and the Power BI report
 - [quarterly-business-review](https://github.com/aman-singh01/quarterly-business-review): the sales bridge, the luck test, the forecast and the Tableau dashboard

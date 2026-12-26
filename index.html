@@ -283,12 +283,12 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 <details><summary class="d">More detail and sources</summary>
 <ul>
 <li>Policy search uses vectors stored in PostgreSQL. Scanned pages are read with OCR: on 15 synthetic scans every amount was found and none was misread, but real scans will be harder.</li>
-<li>96 backend tests run in CI, including Testcontainers runs against real PostgreSQL. The live app updates only after CI passes.</li>
+<li>114 backend tests, two of them skipped by default, run in CI, including Testcontainers runs against real PostgreSQL. They check access to every private route. The live app updates only after the tests and security scans pass.</li>
 </ul>
 <p class="stack">Built with Java 21, Spring Boot 4, Spring AI, PostgreSQL (pgvector), Flyway, Tesseract, React, TypeScript, Testcontainers and Docker.</p>
 <p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/claimsaathi#scanned-pages">scan results</a>, <a href="https://github.com/aman-singh01/claimsaathi#policy-search">search results</a>, <a href="https://github.com/aman-singh01/claimsaathi/blob/main/.github/workflows/ci.yml">CI</a>.</p>
 </details>
-<p class="links"><a href="https://claimsaathi-k5fj.onrender.com/">Live demo</a><a href="https://github.com/aman-singh01/claimsaathi">Code</a></p>
+<p class="links"><a href="https://claimsaathi-k5fj.onrender.com/">Live demo</a><a href="claimsaathi-security.html">Security case study</a><a href="https://github.com/aman-singh01/claimsaathi">Code</a></p>
 </div>
 <figure class="fig"><svg viewBox="0 0 360 130" role="img" aria-label="Sample claim of Rs. 1,64,000: the insurer paid Rs. 1,02,500; Rs. 28,500 was probably cut wrongly; other cuts were Rs. 33,000."><text x="0" y="16" class="fl">Paid by the insurer: Rs. 1,02,500</text><rect x="0" y="23" width="212.5" height="14" class="agree"/><text x="0" y="60" class="fl">Other cuts: Rs. 33,000</text><rect x="0" y="67" width="68.4" height="14" class="mute"/><text x="0" y="104" class="fl">Probably wrong cuts: Rs. 28,500</text><rect x="0" y="111" width="59.1" height="14" class="flip"/></svg><figcaption>The synthetic sample claim, a bill of Rs. 1,64,000. Bars start at zero.</figcaption></figure>
 </article>
@@ -566,6 +566,7 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 <section id="writing" aria-labelledby="h-writing">
 <h2 class="d" id="h-writing">Writing</h2>
 <article class="post"><h3 class="d"><a href="https://aman-singh01.github.io/delhi-air-restrictions/">Did Delhi's pollution restrictions work?</a></h3><p>Three tests, why none of them can settle it, and a weather model you can try in your browser.</p></article>
+<article class="post"><h3 class="d"><a href="claimsaathi-security.html">Adding security checks to a health insurance claims app</a></h3><p>Tests for every private route, two small AI gaps found and fixed, and a deploy that did not start by itself.</p></article>
 <article class="post"><h3 class="d"><a href="toolgate.html">toolgate: a Java gateway that stops AI agents from being turned against you</a></h3><p>How a Spring Boot gateway catches all 29 attacks in its lab in strict mode (blocking 3 of 10 harmless sessions), writes its audit log in batches without slowing calls, and shares sessions through Redis.</p></article>
 <article class="post"><h3 class="d"><a href="mcp-check.html">Check an MCP tool for poisoning before your agent trusts it</a></h3><p>A free checker that runs in your browser: paste a tool definition to see hidden instructions flagged, get a fingerprint to pin, and see what changed since an earlier version.</p></article>
 <article class="post"><h3 class="d"><a href="api-speed.html">Making a flight tracker's API ten times faster without changing its output</a></h3><p>Two rounds of measuring a FastAPI service, 59 to 609 requests per second with identical output, and what the speed-up costs.</p></article>

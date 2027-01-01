@@ -10,6 +10,7 @@ Source of [aman-singh01.github.io](https://aman-singh01.github.io/): the work of
 | [Work with me](https://aman-singh01.github.io/work-with-me.html) | Freelance and contract work: what I build, an example of each, how a project runs, and a form that writes the enquiry email in the browser. |
 | [Job match](https://aman-singh01.github.io/match.html) | Paste a job description and see related work and gaps; a small model runs in the browser. |
 | [toolgate](https://aman-singh01.github.io/toolgate.html) | Case study of the Java security gateway for MCP tool calls: its defences, attack lab, test with real models, batched audit writes and Redis sessions. |
+| [ClaimSaathi sample](https://aman-singh01.github.io/claimsaathi-sample.html) | The app's saved answer for its made-up sample claim, for reading without waiting for the free server. |
 | [ClaimSaathi security](https://aman-singh01.github.io/claimsaathi-security.html) | Case study of the scans, access tests and guarded deploys added to a health insurance claims app, and their limits. |
 | [MCP tool check](https://aman-singh01.github.io/mcp-check.html) | A free in-browser checker for MCP tool definitions, using the same rules toolgate uses to hold a poisoned tool for review. |
 | [Khoj](https://aman-singh01.github.io/khoj.html) | Case study of a missing-persons finder for the 2026 Nepal floods: how name matching was measured on made-up names, and what changed. |

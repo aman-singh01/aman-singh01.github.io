@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aman Singh Rajpoot: Software Engineer, Backend &amp; AI Systems</title>
 <meta name="description" content="Aman Singh Rajpoot is a software engineer who builds backend systems in Java, Spring Boot and Python, and evaluates LLMs. Projects include toolgate, a security gateway for AI agents, ClaimSaathi, a health insurance claim checker, and a study of how often GPT-4 flips its verdict when answer order is swapped. Merged changes in Google's Angular, Prowler and DeepEval. Each project has its numbers and limits stated.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-WrM3Jwov9LpRJVioourvoE6hvqCYMzCBIFXOuDTwNC4='; script-src 'sha256-GGwNPDOunD7DEcz+avi5LAdt7+M3u4DuSPriw6bKJyY='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-SEfLIfju/+1VldvpEApy6HfB3CrqSqbR0KamLbYU7t4='; script-src 'sha256-xiRWhWNsw5nSqeCiPqsvVC0CbiNm8144z5V0ffLVBz8='; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315201e'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%235fd0c3'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23ff7ea0'/%3E%3C/svg%3E"><meta property="og:type" content="website"><meta property="og:title" content="Aman Singh Rajpoot: Software Engineer, Backend &amp; AI Systems"><meta property="og:description" content="Aman Singh Rajpoot is a software engineer who builds backend systems in Java, Spring Boot and Python, and evaluates LLMs. Projects include toolgate, a security gateway for AI agents, ClaimSaathi, a health insurance claim checker, and a study of how often GPT-4 flips its verdict when answer order is swapped. Merged changes in Google's Angular, Prowler and DeepEval. Each project has its numbers and limits stated."><meta property="og:url" content="https://aman-singh01.github.io/"><meta property="og:image" content="https://aman-singh01.github.io/og.png"><meta property="og:image:alt" content="Aman Singh Rajpoot: I build backend systems and test if AI can be trusted. Software Engineer, Backend and AI Systems. 6 open-source projects have merged my changes, including Prowler and Google's Angular; 15.8% of 2,400 GPT-4 verdicts flipped by answer order; 29 of 29 attacks caught by toolgate in strict mode, which also blocked 3 of 10 harmless sessions."><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://aman-singh01.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aman Singh Rajpoot","jobTitle":"Software Engineer","url":"https://aman-singh01.github.io/","knowsAbout":["Java","Spring Boot","Python","LLM evaluation","SQL","Data analysis","Statistics","scikit-learn","FastAPI","Django","PostgreSQL","Redis","REST APIs","React","Next.js","TypeScript","Excel","Power BI","Terraform"],"sameAs":["https://github.com/aman-singh01","https://www.linkedin.com/in/aman-singh-48247618a"]}</script>
 <style>
@@ -241,13 +241,29 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 }
 @media (max-width:52rem){#board{left:-20%;top:-22%;width:140%;height:144%}}
 @media print{#gatefig,.ghost{display:none}}
+
+/* work first: three full projects, the rest as cards */
+#projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(2rem,6vw,5rem)}
+#projects>[data-g]{grid-column:1/-1;min-width:0}
+@media screen and (min-width:52.01rem){#projects>[data-g]:has(>.brief){grid-column:auto}}
+#projects>[data-g]:has(>.brief) .try{display:none}
+.proj.brief h3{font-size:1.45rem}
+.proj.brief{padding:1.3rem 0}.proj.brief .links{margin:.5rem 0 0}.proj.brief .links a{font-size:.95rem;padding:.3rem 0;margin-right:1.1rem}
+.also-h{margin:3rem 0 1rem;font-size:1.45rem}
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(2rem,6vw,5rem)}
+.also .post h3{font-size:1.15rem}
+.try{margin:0 0 2.6rem}.try>.lab{margin-top:1.4rem}
+dd ul{margin:.8rem 0;padding-left:1.1rem}dd li{margin:.45rem 0;max-width:48rem}
+.all{grid-column:1/-1;justify-self:start;margin-top:1rem}
+@media screen{.few.short .post:nth-of-type(n+4){display:none}.few.four.short .post:nth-of-type(4){display:block}}
+@media (max-width:52rem){.also{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="w">
 <header class="top d stage"><a class="name" href="#top">Aman Singh Rajpoot</a>
-<nav aria-label="Sections"><a href="#background">Experience</a><a href="#open-source">Open source</a><a href="#work">Work</a><a href="#writing">Writing</a><a href="#method">Method</a><a href="#contact">Contact</a><a href="work-with-me.html">Hire me</a></nav></header>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#background">Experience</a><a href="#open-source">Open source</a><a href="#writing">Writing</a><a href="#method">Method</a><a href="#contact">Contact</a><a href="work-with-me.html">Hire me</a></nav></header>
 <main id="main">
 <div id="top">
 <div class="stage open">
@@ -273,28 +289,6 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 </div>
 </div>
 
-<section id="background" aria-labelledby="h-bg">
-<h2 class="d" id="h-bg">Experience and education</h2>
-<dl>
-<dt>Innodata</dt><dd>AI/LLM Analyst (December 2025 to October 2026). Completed about 5,000 evaluations of AI model outputs using detailed scoring rubrics under strict handling-time targets. Compared pairs of AI responses and wrote a clear rationale for each verdict; annotated multi-step function-calling tasks, tracking dependencies between tool calls; reviewed AI-generated images and restyled videos for quality; checked visual point annotations for accuracy; and reviewed code used to train code-generation models. Stayed above the account's 90% quality benchmark, inside a locked-down, client-secured environment. For a client, built a multilingual LLM evaluation pipeline (Python, SQLite, Ollama) that produced 3,200 automated quality scores across 640 AI replies in Hinglish, Hindi and English. On 60 unseen questions, moving policy rules from the prompt into code raised AI-judged accuracy from 53% to 87%, cut unnecessary handovers to human agents from 12 to 0 and unsafe replies from 5 to 1. Compared 3 open-source LLMs and recommended against an unsupervised launch, because quality and safety targets were missed. Also built and administered the team's VPN: set up the server, generated keys and certificates, configured authentication, wrote firewall and routing rules, and managed user access.</dd>
-<dt>Bluestock Fintech</dt><dd>Software engineering intern (September to October 2025).<br><strong>IPO Web Application and REST API:</strong> as the sole developer, set up the Django project and PostgreSQL database; built the REST API, JWT login, an admin panel to add, edit and remove IPO listings, and web pages for price band, issue size, status and listing gain. API endpoints tested with Postman.<br><strong><a href="https://claimsaathi-k5fj.onrender.com/">ClaimSaathi</a></strong> (independent project): checks a health insurance claim against the policy, marks the clause behind each wrong cut and drafts the appeal letter. Java 21, Spring Boot, React and PostgreSQL. Tried only on synthetic claims. <a href="https://github.com/aman-singh01/claimsaathi">Code</a>.</dd>
-<dt>Education</dt><dd>B.Tech in Computer Science and Engineering, SRM IST (2023). Scaler Academy program (2026). IEEE INDIACom 2023 paper on brain tumour detection with a convolutional neural network.</dd>
-</dl>
-</section>
-
-<section id="open-source" aria-labelledby="h-oss">
-<h2 class="d" id="h-oss">Open source</h2>
-<!-- career-hq:oss -->
-<article class="post"><h3 class="d"><a href="https://github.com/angular/angular/pull/72725">Angular (Google): pull request 72725, merged</a></h3><p>Fixed the phone layout of angular.dev, the documentation site of Google's open-source web framework. The small-screen card styles were never applied, because Sass does not fill in a variable inside a container query, so the overview page was wider than the screen and scrolled sideways.</p></article>
-<article class="post"><h3 class="d"><a href="https://github.com/prowler-cloud/prowler/pull/13891">Prowler: pull request 13891, merged</a></h3><p>Prowler is an open-source cloud security tool with more than 15,000 GitHub stars. An AWS policy may hold its only rule as a single object instead of a list, and that crashed the code that looks for public access, so the affected check reported nothing. I fixed that function and two checks that read the rules themselves, with tests for each.</p></article>
-<article class="post"><h3 class="d"><a href="https://github.com/DefectDojo/django-DefectDojo/pull/17334">DefectDojo: pull request 17334, merged</a></h3><p>DefectDojo is an open-source tool for managing security findings. Its importer for GitLab web scan (DAST) reports expected fields that GitLab treats as optional, so one finding without them made the whole report fail to import. Those reports now import, and findings with an unknown or missing severity come in as Info.</p></article>
-<article class="post"><h3 class="d"><a href="https://github.com/confident-ai/deepeval/pull/3804">DeepEval (Confident AI): pull request 3804, merged</a></h3><p>Fixed a TypeError so the Faithfulness, Contextual Relevancy and Turn Faithfulness metrics accept RetrievedContextData, and their judges receive the retrieval context.</p></article>
-<article class="post"><h3 class="d"><a href="https://github.com/comet-ml/opik/pull/9841">Opik (Comet): pull request 9841, merged</a></h3><p>Added an opt-in anonymize_dict_keys setting to the SDK's rules-based anonymizers. Before, only values were redacted, so personal data used as a dictionary key reached Opik as it was. Keys that redact to the same text get a numeric suffix so no values are lost, and the setting is off by default so existing anonymizers behave as before.</p></article>
-<article class="post"><h3 class="d"><a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/4675">lm-evaluation-harness (EleutherAI): pull request 4675, merged</a></h3><p>This tool is behind Hugging Face's Open LLM Leaderboard, and its README lists NVIDIA and Cohere as users. Fixed exact_match with ignore_punctuation, which removed only ASCII punctuation, so answers that differed only in punctuation style, such as O’Neill and O'Neill, scored 0. It now removes Unicode punctuation too. Scores can only go up, and only for samples with non-ASCII punctuation, but numbers change for tasks that set the option.</p></article>
-<article class="post"><h3 class="d"><a href="https://github.com/SyedTashfin/AgentPrecheck/pull/55">AgentPrecheck: pull requests 55 and 78, merged</a></h3><p>Added page checks to a release gate for AI systems that answer from documents. A team can require every reference page an answer needs, or accept any one of them, for each question. In review the maintainer found that reordering the test file could move a rule to the wrong question, so <a href="https://github.com/SyedTashfin/AgentPrecheck/pull/78">the second change</a> ties the rules to one exact file.</p></article>
-<!-- /career-hq:oss -->
-</section>
-
 <section id="work" aria-labelledby="h-work">
 <h2 class="d" id="h-work">Work</h2>
 <div class="roles d" id="roles" role="group" aria-label="Order projects by role" hidden><span>Show first for:</span><button type="button" data-r="all" aria-pressed="true">Everyone</button><button type="button" data-r="analyst" aria-pressed="false">Data analyst</button><button type="button" data-r="backend" aria-pressed="false">Backend / full stack</button><button type="button" data-r="scientist" aria-pressed="false">Data scientist</button></div>
@@ -317,7 +311,7 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 <p class="stack">Built with Java 21, Spring Boot 4, Spring AI, PostgreSQL (pgvector), Flyway, Tesseract, React, TypeScript, Testcontainers and Docker.</p>
 <p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/claimsaathi#scanned-pages">scan results</a>, <a href="https://github.com/aman-singh01/claimsaathi#policy-search">search results</a>, <a href="https://github.com/aman-singh01/claimsaathi/blob/main/.github/workflows/ci.yml">CI</a>.</p>
 </details>
-<p class="links"><a href="https://claimsaathi-k5fj.onrender.com/">Live demo</a><a href="claimsaathi-security.html">Security case study</a><a href="https://github.com/aman-singh01/claimsaathi">Code</a></p>
+<p class="links"><a href="claimsaathi-sample.html">See a sample result</a><a href="https://claimsaathi-k5fj.onrender.com/">Live app (slow to wake)</a><a href="claimsaathi-security.html">Security case study</a><a href="https://github.com/aman-singh01/claimsaathi">Code</a></p>
 </div>
 <figure class="fig"><svg viewBox="0 0 360 130" role="img" aria-label="Sample claim of Rs. 1,64,000: the insurer paid Rs. 1,02,500; Rs. 28,500 was probably cut wrongly; other cuts were Rs. 33,000."><text x="0" y="16" class="fl">Paid by the insurer: Rs. 1,02,500</text><rect x="0" y="23" width="212.5" height="14" class="agree"/><text x="0" y="60" class="fl">Other cuts: Rs. 33,000</text><rect x="0" y="67" width="68.4" height="14" class="mute"/><text x="0" y="104" class="fl">Probably wrong cuts: Rs. 28,500</text><rect x="0" y="111" width="59.1" height="14" class="flip"/></svg><figcaption>The synthetic sample claim, a bill of Rs. 1,64,000. Bars start at zero.</figcaption></figure>
 </article>
@@ -345,6 +339,7 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 <figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="Agreement (Cohen's kappa) with 95% intervals: GPT-4 against experts 0.48, from 0.46 to 0.51; experts against each other 0.47, from 0.44 to 0.50. The intervals overlap."><text x="24" y="30" class="fl">GPT-4 against experts: 0.48 (0.46 to 0.51)</text><line x1="148.8" y1="46" x2="252.8" y2="46" class="iv agree"/><line x1="148.8" y1="40" x2="148.8" y2="52" class="iv agree"/><line x1="252.8" y1="40" x2="252.8" y2="52" class="iv agree"/><circle cx="190.4" cy="46" r="5.5" class="pt agree"/><text x="24" y="90" class="fl">Experts against each other: 0.47 (0.44 to 0.50)</text><line x1="107.2" y1="106" x2="232.0" y2="106" class="iv mute"/><line x1="107.2" y1="100" x2="107.2" y2="112" class="iv mute"/><line x1="232.0" y1="100" x2="232.0" y2="112" class="iv mute"/><circle cx="169.6" cy="106" r="5.5" class="pt mute"/><line x1="24" y1="140" x2="336" y2="140" class="axis"/><line x1="24.0" y1="140" x2="24.0" y2="145" class="axis"/><text x="24.0" y="160" text-anchor="middle" class="fl">0.40</text><line x1="128.0" y1="140" x2="128.0" y2="145" class="axis"/><text x="128.0" y="160" text-anchor="middle" class="fl">0.45</text><line x1="232.0" y1="140" x2="232.0" y2="145" class="axis"/><text x="232.0" y="160" text-anchor="middle" class="fl">0.50</text><line x1="336.0" y1="140" x2="336.0" y2="145" class="axis"/><text x="336.0" y="160" text-anchor="middle" class="fl">0.55</text></svg><figcaption>Agreement with 95% intervals. Drawn to scale.</figcaption></figure>
 </article>
 
+<details class="try" id="try"><summary class="d">Try it: swap the answer order, and see how sure 15.8% is</summary>
 <div class="lab">
 <h3 class="d">Try judgemeter's finding</h3>
 <p>Each dot below is one GPT-4 verdict. Swap the answer order and watch which verdicts change.</p>
@@ -364,6 +359,31 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 <p class="note">Bars show how many of the 1,000 resamples gave each flip rate. The 95% interval is the middle 95% of them. It is the same technique judgemeter uses for its confidence intervals. Each press draws new random resamples, so the interval shifts a little between runs.</p>
 <noscript><p class="note">This demo needs JavaScript.</p></noscript>
 </div>
+</details>
+</div>
+
+<div data-g="docs">
+<article class="proj" data-p="docs">
+<div>
+<h3 class="d">askdocs</h3>
+<p class="tag">Answers questions from a project's documentation and shows the passages it used.</p>
+<ul>
+<li>Finds the five closest of 155 passages by meaning, then a language model answers from those five only. An answer that cites no real passage is not shown.</li>
+<li>I tested the search before choosing it. Search by meaning put the right section in the top five for 38 of 40 questions, and keyword search for 29. Combining them, or adding a reranker, did no better, so neither is used.</li>
+</ul>
+<p class="limit">Limits: I wrote the test questions from the docs, so they are not real user questions. Citing the right section does not make an answer right, and a few answers are still wrong or weak. The free AI allowance can run out for the day; the page says so.</p>
+<details><summary class="d">More detail and sources</summary>
+<ul>
+<li>It refused all 10 questions the docs do not answer, though most were far from the subject. If search by meaning fails, it falls back to keywords and says so.</li>
+<li>I also had a second model judge the answers. It agreed with another AI's labels no better than chance, so I do not use its score as accuracy.</li>
+</ul>
+<p class="stack">Built with TypeScript, React, Hono, Cloudflare Workers AI, Vectorize, Llama 3.3 70B and GitHub Actions.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/askdocs#how-search-was-chosen">search results</a>, <a href="https://github.com/aman-singh01/askdocs#answers">answer results</a>, <a href="https://github.com/aman-singh01/askdocs/blob/main/.github/workflows/test.yml">CI</a>.</p>
+</details>
+<p class="links"><a href="https://askdocs.singhaman232001.workers.dev">Live app</a><a href="https://github.com/aman-singh01/askdocs">Code</a></p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 100" role="img" aria-label="Right section in the top five results, of 40 questions: keyword search 29, search by meaning 38."><text x="0" y="20" class="fl">Keyword search: 29 of 40</text><rect x="0" y="26" width="261" height="14" class="mute"/><text x="0" y="66" class="fl">Search by meaning: 38 of 40</text><rect x="0" y="72" width="342" height="14" class="agree"/></svg><figcaption>Questions with the right section in the top five results. Drawn to scale from zero.</figcaption></figure>
+</article>
 </div>
 
 <div data-g="gate">
@@ -384,7 +404,7 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 <li>Writes its append-only Postgres audit log in batches, which took throughput at 32 agents from 2,267 to 3,099 calls a second, and shares sessions across instances through Redis. 313 tests, including Testcontainers runs against real Postgres and Redis.</li>
 </ul>
 <p class="stack">Built with Java 21 (virtual threads), Spring Boot 3, Spring Security (OAuth 2.0 and single sign-on), Spring Data JPA, Flyway, PostgreSQL, Redis, HashiCorp Vault, JUnit 5, Testcontainers and Prometheus.</p>
-<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/toolgate#demo-the-attack-lab-scorecard">attack lab scorecard</a>, <a href="https://github.com/aman-singh01/toolgate#throughput-and-several-instances">throughput benchmark</a>, <a href="https://github.com/aman-singh01/toolgate/blob/main/.github/workflows/ci.yml">CI</a>.</p>
+<p class="verify">Check the numbers: <a href="https://github.com/aman-singh01/toolgate/blob/main/docs/attack-lab.md#demo-the-attack-lab-scorecard">attack lab scorecard</a>, <a href="https://github.com/aman-singh01/toolgate/blob/main/docs/design.md#throughput-and-several-instances">throughput benchmark</a>, <a href="https://github.com/aman-singh01/toolgate/blob/main/.github/workflows/ci.yml">CI</a>.</p>
 </details>
 <p class="links"><a href="toolgate.html">Case study</a><a href="https://github.com/aman-singh01/toolgate/blob/main/quickstart/README.md">Try it in five minutes</a><a href="mcp-check.html">Check a tool in your browser</a><a href="https://github.com/aman-singh01/toolgate/releases">Releases</a><a href="https://github.com/aman-singh01/toolgate">Code</a></p>
 </div>
@@ -527,7 +547,7 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 <li>Merges up to three ADS-B sources (two on the live site, where OpenSky is unreachable) with Delhi's airport schedule into a board of roughly 400 to 560 flights, and keeps position history in SQLite for playback.</li>
 <li>A second load test at full size (650 synthetic aircraft, one worker) showed every request rebuilt and re-validated the whole list. Serving a cached, pre-serialized response took flight-list throughput from 59 to 609 requests a second, with identical output. An optional Redis layer shares that cache and a per-client rate limit across instances.</li>
 </ul>
-<p class="limit">Limits: this tests plausibility, not ground truth, because no authoritative movement list exists to compare against. The load tests ran on a laptop against synthetic feeds, not the live site. The Redis layer is tested, including against a real Redis in CI, but not benchmarked. The live site relies on free public feeds that sometimes rate-limit its host, so at times few aircraft have live positions; the page says so when none do.</p>
+<p class="limit">Limits: this tests plausibility, not ground truth, because no authoritative movement list exists to compare against. The load tests ran on a laptop against synthetic feeds, not the live site. The Redis layer is tested, including against a real Redis in CI, but not benchmarked. The live site relies on free public feeds that sometimes rate-limit its host, so at times few aircraft have live positions. When none do, the page says so and offers a recorded replay instead.</p>
 <details><summary class="d">More detail and sources</summary>
 <ul>
 <li>Load-testing the API showed most of each request went to one nearest-airport lookup. Caching it raised flight-list throughput from about 106 to about 1,285 requests a second at 10 connections.</li>
@@ -589,14 +609,53 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 
 </div>
 
-<h3 class="d">Also built</h3>
+<h3 class="d also-h">Also built</h3>
+<div class="also">
+<article class="post"><h3 class="d"><a href="https://github.com/aman-singh01/fuel-route-api">fuel-route-api: a Django API for the cheapest fuel stops</a></h3><p>Plans a drive between two places in the USA and returns the route, where to buy fuel and the total cost. The tests check the stops against brute force. Towns are looked up locally, so a trip needs one routing call and a repeat needs none. <a href="https://github.com/aman-singh01/fuel-route-api">Code</a>.</p></article>
 <article class="post"><h3 class="d"><a href="https://github.com/aman-singh01/numtie">numtie: do the numbers still match the spreadsheet?</a></h3><p>A command line tool and GitHub Action that fails when a figure you listed in a Word or PowerPoint file no longer matches its Excel cell, allowing for the rounding the document shows. It checks only the figures you list, and not charts or footnotes. Python, 46 tests, run on Linux and Windows. <a href="https://github.com/aman-singh01/numtie">Code</a>.</p></article>
 <article class="post"><h3 class="d"><a href="https://aman-singh01.github.io/clear-hours/">Clear Hours: when should children play outside?</a></h3><p>A map-based page showing which school hours a forecast model expects to have less PM2.5, today and the next two days. Tested against one New Delhi monitor from October to 18 December 2026, the model read low (84 against 139 µg/m³ on average, 8 am to 3 pm), and its cleanest hour did no better than always choosing 2 pm. The page says both. <a href="https://github.com/aman-singh01/clear-hours">Code</a>.</p></article>
 <article class="post"><h3 class="d"><a href="https://github.com/aman-singh01/flight-delay-api">flight-delay-api: a serverless API defined in Terraform</a></h3><p>S3, Lambda and API Gateway with a least-privilege IAM role, serving delay rates with 95% intervals from the flight data. The Lambda code has 6 tests and CI checks the Terraform. Applied and destroyed against a local moto server; it has not been deployed to AWS, and the README says so. <a href="https://github.com/aman-singh01/flight-delay-api">Code</a>.</p></article>
 <article class="post"><h3 class="d"><a href="https://github.com/aman-singh01/flight-delays-excel">flight-delays-excel: the flight-delay figures in Excel</a></h3><p>A workbook where an origin dropdown drives SUMIFS formulas over an Excel Table, with Wilson intervals, a weekday-by-hour heatmap and a Power Query script. Totals match the SQL results (327,346 completed flights, 24.47% late). <a href="https://github.com/aman-singh01/flight-delays-excel">Code</a>.</p></article>
+</div>
 </section>
 
-<section id="writing" aria-labelledby="h-writing">
+<section id="background" aria-labelledby="h-bg">
+<h2 class="d" id="h-bg">Experience and education</h2>
+<dl>
+<dt>Innodata</dt><dd>AI/LLM Analyst (December 2025 to October 2026).
+<ul>
+<li>Built a multilingual LLM evaluation pipeline for a client (Python, SQLite, Ollama): 3,200 automated quality scores across 640 AI replies in Hinglish, Hindi and English.</li>
+<li>Moved policy rules from the prompt into code. On 60 unseen questions, AI-judged accuracy rose from 53% to 87%, unnecessary handovers to human agents fell from 12 to 0 and unsafe replies from 5 to 1.</li>
+<li>Compared 3 open-source LLMs and recommended against an unsupervised launch, because quality and safety targets were missed.</li>
+<li>Completed about 5,000 evaluations of AI model outputs and stayed above the account's 90% quality benchmark.</li>
+</ul>
+<details><summary class="d">More about this role</summary>
+<ul>
+<li>Evaluations used detailed scoring rubrics under strict handling-time targets, inside a locked-down, client-secured environment.</li>
+<li>Compared pairs of AI responses and wrote a clear rationale for each verdict; annotated multi-step function-calling tasks, tracking dependencies between tool calls.</li>
+<li>Reviewed AI-generated images and restyled videos for quality, checked visual point annotations for accuracy, and reviewed code used to train code-generation models.</li>
+<li>Built and administered the team's VPN: set up the server, generated keys and certificates, configured authentication, wrote firewall and routing rules, and managed user access.</li>
+</ul></details></dd>
+<dt>Bluestock Fintech</dt><dd>Software engineering intern (September to October 2025).<br><strong>IPO Web Application and REST API:</strong> as the sole developer, set up the Django project and PostgreSQL database; built the REST API, JWT login, an admin panel to add, edit and remove IPO listings, and web pages for price band, issue size, status and listing gain. API endpoints tested with Postman.<br><strong><a href="https://claimsaathi-k5fj.onrender.com/">ClaimSaathi</a></strong> (independent project): checks a health insurance claim against the policy, marks the clause behind each wrong cut and drafts the appeal letter. Java 21, Spring Boot, React and PostgreSQL. Tried only on synthetic claims. <a href="https://github.com/aman-singh01/claimsaathi">Code</a>.</dd>
+<dt>Education</dt><dd>B.Tech in Computer Science and Engineering, SRM IST (2023). Scaler Academy program (2026). IEEE INDIACom 2023 paper on brain tumour detection with a convolutional neural network.</dd>
+</dl>
+</section>
+
+<section id="open-source" class="few" aria-labelledby="h-oss">
+<h2 class="d" id="h-oss">Open source</h2>
+<!-- career-hq:oss -->
+<article class="post"><h3 class="d"><a href="https://github.com/angular/angular/pull/72725">Angular (Google): pull request 72725, merged</a></h3><p>Fixed the phone layout of angular.dev, the documentation site of Google's open-source web framework. The small-screen card styles were never applied, because Sass does not fill in a variable inside a container query, so the overview page was wider than the screen and scrolled sideways.</p></article>
+<article class="post"><h3 class="d"><a href="https://github.com/prowler-cloud/prowler/pull/13891">Prowler: pull request 13891, merged</a></h3><p>Prowler is an open-source cloud security tool with more than 15,000 GitHub stars. An AWS policy may hold its only rule as a single object instead of a list, and that crashed the code that looks for public access, so the affected check reported nothing. I fixed that function and two checks that read the rules themselves, with tests for each.</p></article>
+<article class="post"><h3 class="d"><a href="https://github.com/DefectDojo/django-DefectDojo/pull/17334">DefectDojo: pull request 17334, merged</a></h3><p>DefectDojo is an open-source tool for managing security findings. Its importer for GitLab web scan (DAST) reports expected fields that GitLab treats as optional, so one finding without them made the whole report fail to import. Those reports now import, and findings with an unknown or missing severity come in as Info.</p></article>
+<article class="post"><h3 class="d"><a href="https://github.com/confident-ai/deepeval/pull/3804">DeepEval (Confident AI): pull request 3804, merged</a></h3><p>Fixed a TypeError so the Faithfulness, Contextual Relevancy and Turn Faithfulness metrics accept RetrievedContextData, and their judges receive the retrieval context.</p></article>
+<article class="post"><h3 class="d"><a href="https://github.com/comet-ml/opik/pull/9841">Opik (Comet): pull request 9841, merged</a></h3><p>Added an opt-in anonymize_dict_keys setting to the SDK's rules-based anonymizers. Before, only values were redacted, so personal data used as a dictionary key reached Opik as it was. Keys that redact to the same text get a numeric suffix so no values are lost, and the setting is off by default so existing anonymizers behave as before.</p></article>
+<article class="post"><h3 class="d"><a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/4675">lm-evaluation-harness (EleutherAI): pull request 4675, merged</a></h3><p>This tool is behind Hugging Face's Open LLM Leaderboard, and its README lists NVIDIA and Cohere as users. Fixed exact_match with ignore_punctuation, which removed only ASCII punctuation, so answers that differed only in punctuation style, such as O’Neill and O'Neill, scored 0. It now removes Unicode punctuation too. Scores can only go up, and only for samples with non-ASCII punctuation, but numbers change for tasks that set the option.</p></article>
+<article class="post"><h3 class="d"><a href="https://github.com/SyedTashfin/AgentPrecheck/pull/55">AgentPrecheck: pull requests 55 and 78, merged</a></h3><p>Added page checks to a release gate for AI systems that answer from documents. A team can require every reference page an answer needs, or accept any one of them, for each question. In review the maintainer found that reordering the test file could move a rule to the wrong question, so <a href="https://github.com/SyedTashfin/AgentPrecheck/pull/78">the second change</a> ties the rules to one exact file.</p></article>
+<!-- /career-hq:oss -->
+<button type="button" class="all d" hidden>Show all</button>
+</section>
+
+<section id="writing" class="few four" aria-labelledby="h-writing">
 <h2 class="d" id="h-writing">Writing</h2>
 <article class="post"><h3 class="d"><a href="https://aman-singh01.github.io/delhi-air-restrictions/">Did Delhi's pollution restrictions work?</a></h3><p>Three tests, why none of them can settle it, and a weather model you can try in your browser.</p></article>
 <article class="post"><h3 class="d"><a href="claimsaathi-security.html">Adding security checks to a health insurance claims app</a></h3><p>Tests for every private route, two small AI gaps found and fixed, and a deploy that did not start by itself.</p></article>
@@ -606,6 +665,7 @@ dl{gap:0 2rem}dt,dd{border-top:1px solid var(--rule);padding:1.4rem 0;margin:0}d
 <article class="post"><h3 class="d"><a href="order-matters.html">About one GPT-4 verdict in six depends on answer order</a></h3><p>What 380 flips out of 2,400 means for anyone who uses a language model as a judge.</p></article>
 <article class="post"><h3 class="d"><a href="flights.html">NYC flight delays: when delays happen, and how far a model can be trusted</a></h3><p>Interactive charts with 95% intervals, and how a delay-risk model aged over ten years.</p></article>
 <article class="post"><h3 class="d"><a href="khoj.html">Khoj: measuring whether a missing-persons search finds people</a></h3><p>A case study. The ranking was fine; the database step before it dropped the right person once the board grew.</p></article>
+<button type="button" class="all d" hidden>Show all</button>
 </section>
 
 <section id="method" aria-labelledby="h-method">
@@ -856,8 +916,8 @@ matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){h
 hdraw(false);
 
 /* role views */
-var views={all:["claim","judge","gate","flights","air","sales","qbr","khoj","cve","india","sheet"],analyst:["sales","qbr","flights","air","sheet","claim","judge","cve","india","khoj","gate"],
-  backend:["claim","gate","khoj","india","judge","sheet","sales","qbr","flights","cve","air"],scientist:["judge","cve","flights","air","sales","qbr","claim","gate","khoj","india","sheet"]};
+var views={all:["gate","claim","judge","docs","flights","air","sales","qbr","khoj","cve","india","sheet"],analyst:["sales","qbr","flights","air","sheet","claim","judge","cve","docs","india","khoj","gate"],
+  backend:["gate","claim","india","docs","khoj","judge","sheet","sales","qbr","flights","cve","air"],scientist:["judge","cve","air","docs","flights","sales","qbr","claim","gate","khoj","india","sheet"]};
 var cvs={analyst:"Aman_Singh_Rajpoot_DataAnalyst_CV.pdf",backend:"Aman_Singh_Rajpoot_Resume.pdf",scientist:"Aman_Singh_Rajpoot_DataScientist_CV.pdf"};
 var heroes={
   analyst:['Data analyst: <span class="hl">SQL, Python and Power&nbsp;BI.</span>',
@@ -882,7 +942,7 @@ function hero(role){
   sk.textContent="";sk.append(back?skb:skd,document.createElement("br"),back?skd:skb);
 }
 var rb=document.getElementById("roles"),pj=document.getElementById("projects");
-var FULL=4;
+var FULL=3;
 pj.querySelectorAll(".proj").forEach(function(a){
   var b=document.createElement("button");b.type="button";b.className="more d";b.textContent="Show the full project";
   b.addEventListener("click",function(){a.classList.remove("brief")});
@@ -906,6 +966,14 @@ rb.addEventListener("click",function(e){var r=e.target.dataset&&e.target.dataset
   history.replaceState(null,"",(r==="all"?location.pathname:"?role="+r)+"#work")});
 rb.hidden=false;
 show(new URLSearchParams(location.search).get("role")||"all");
+/* the two canvases have no size until the block is opened */
+document.getElementById("try").addEventListener("toggle",function(){if(this.open){layout();hdraw(!!(rates&&bdone>=1000))}});
+/* long lists start short */
+document.querySelectorAll(".few").forEach(function(s){
+  var b=s.querySelector(".all"),c=s.querySelectorAll(".post").length;if(c<=(s.classList.contains("four")?4:3))return;
+  s.classList.add("short");b.hidden=false;b.textContent="Show all "+c;
+  b.addEventListener("click",function(){s.classList.remove("short");b.hidden=true;s.querySelectorAll(".post").forEach(function(p){p.classList.add("in")})});
+});
 /* reveal sections and draw chart dots as they scroll into view */
 if("IntersectionObserver" in window&&!reduce.matches){
   var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
